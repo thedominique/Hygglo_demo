@@ -1,0 +1,284 @@
+/* /pay phone simulator: a payment sheet in the style of a mobile payment app.
+ * Light neutral backdrop (the Swish mark needs a white or very light surface), the full unmodified mark above
+ * the sheet (never covered), a rounded white sheet with a large "Pay" heading, muted labels and broad blue actions.
+ * /pay mounts no site theme provider, so dark mode follows the phone's system setting. */
+.main {
+  --pp-bg: #ececee;
+  --pp-sheet: #ffffff;
+  --pp-ink: #0a0a0a;
+  --pp-label: #55607a;
+  --pp-sub: #5f6673;
+  --pp-primary: #2f6cc4;
+  --pp-primary-hover: #285ea9;
+  --pp-on-primary: #ffffff;
+  --pp-secondary: #d6eaf8;
+  --pp-secondary-hover: #c4e0f4;
+  --pp-on-secondary: #1b4a85;
+  --pp-skeleton: #e9ecf1;
+  --pp-skeleton-hi: #f6f7f9;
+  --pp-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 36px rgba(0, 0, 0, 0.08);
+  --pp-danger: #b3261e;
+  --pp-focus: #0a0a0a;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: var(--pp-bg);
+  color: var(--pp-ink);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .main {
+    --pp-bg: #000000;
+    --pp-sheet: #1c1c1e;
+    --pp-ink: #ffffff;
+    --pp-label: #aab3c5;
+    --pp-sub: #a1a6b0;
+    --pp-primary: #2f6cc4;
+    --pp-primary-hover: #3a78d0;
+    --pp-on-primary: #ffffff;
+    --pp-secondary: #1f3550;
+    --pp-secondary-hover: #26405f;
+    --pp-on-secondary: #cfe6fb;
+    --pp-skeleton: #2c2c2e;
+    --pp-skeleton-hi: #3a3a3c;
+    --pp-shadow: none;
+    --pp-danger: #ff8a80;
+    --pp-focus: #ffffff;
+    color-scheme: dark;
+  }
+}
+
+.brand { align-self: center; display: grid; place-items: center; padding: 8px 0 16px; }
+.brand img, .processingMark img { display: block; height: clamp(64px, 12svh, 150px); width: auto; user-select: none; }
+
+.sheet {
+  width: min(100%, 440px);
+  align-self: end;
+  box-sizing: border-box;
+  padding: 24px clamp(20px, 6vw, 32px) 16px;
+  border-radius: 28px;
+  background: var(--pp-sheet);
+  box-shadow: var(--pp-shadow);
+  display: grid;
+  gap: 16px;
+  animation: pp-sheet-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.demo {
+  justify-self: start;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--pp-secondary);
+  color: var(--pp-on-secondary);
+}
+.title { margin: -8px 0 0; font-size: clamp(40px, 12vw, 48px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+
+.fields { display: grid; gap: 14px; margin: 0; }
+.field { display: grid; gap: 2px; min-width: 0; }
+.field dt { font-size: 15px; line-height: 1.35; color: var(--pp-label); }
+.field dd { display: grid; gap: 2px; min-width: 0; margin: 0; }
+.value { display: block; font-size: clamp(24px, 7.4vw, 30px); line-height: 1.2; font-weight: 400; overflow-wrap: anywhere; }
+.sub { font-size: 14px; line-height: 1.35; color: var(--pp-sub); }
+.unavailable { color: var(--pp-sub); }
+.reveal { animation: pp-fade-in 220ms ease-out both; }
+.skeleton {
+  width: 7ch;
+  height: 1.2em;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--pp-skeleton) 0%, var(--pp-skeleton-hi) 50%, var(--pp-skeleton) 100%) 0 0 / 200% 100%;
+  animation: pp-shimmer 1.2s linear infinite;
+}
+
+.status { min-height: calc(3 * 1.5 * 15px); font-size: 15px; line-height: 1.5; }
+.status h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; font-weight: 600; }
+.status p { margin: 0; animation: pp-fade-in 200ms ease-out both; }
+.alert { margin: 0; font-size: 15px; line-height: 1.5; color: var(--pp-danger); }
+
+.actions { display: grid; gap: 12px; width: 100%; }
+.choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.choices .primary, .choices .secondary, .choices .placeholderButton { padding-inline: 8px; font-size: 17px; overflow-wrap: anywhere; }
+.about summary { cursor: pointer; font-size: 13px; color: var(--pp-sub); }
+.about .fine { margin-top: 6px; }
+.primary, .secondary, .placeholderButton {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 16px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  transition: background-color 160ms ease, opacity 160ms ease, transform 120ms ease;
+}
+.primary { background: var(--pp-primary); color: var(--pp-on-primary); }
+.secondary { background: var(--pp-secondary); color: var(--pp-on-secondary); }
+.primary:not(:disabled):hover { background: var(--pp-primary-hover); }
+.secondary:not(:disabled):hover { background: var(--pp-secondary-hover); }
+.primary:not(:disabled):active, .secondary:not(:disabled):active { transform: scale(0.985); }
+.primary:disabled, .secondary:disabled { opacity: 0.55; cursor: not-allowed; }
+.placeholderButton { background: var(--pp-skeleton); }
+/* Same labels, invisible: the reserved space wraps exactly like the real buttons, so nothing jumps at 320px. */
+.ghostLabel { visibility: hidden; }
+.primary:focus-visible, .secondary:focus-visible, .tertiary:focus-visible { outline: 2px solid var(--pp-focus); outline-offset: 3px; }
+
+/* Recovery "Check again": a clear, compact button (never a link-looking control). */
+.tertiary {
+  justify-self: center;
+  min-height: 44px;
+  min-width: 160px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pp-secondary);
+  color: var(--pp-on-secondary);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tertiary:not(:disabled):hover { background: var(--pp-secondary-hover); }
+.tertiary:disabled { cursor: progress; }
+
+.fine { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pp-sub); }
+.fineBlock { box-sizing: border-box; width: min(100%, 440px); padding: 14px clamp(8px, 4vw, 20px) 0; display: grid; gap: 6px; }
+
+@media (min-width: 900px) {
+  .main { align-content: center; grid-template-rows: auto auto; padding-block: 48px; }
+  .main { grid-template-rows: auto auto auto; }
+  .brand { padding-bottom: 28px; }
+  .brand img { height: 150px; }
+  .sheet { align-self: start; }
+  .fullMain { grid-template-rows: 1fr auto; align-content: stretch; }
+  .paidMain { padding-top: 0; align-content: start; }
+}
+
+/* Processing: full-phone mark with three pulsing dots, like the app's hand-back screen. Recovery stays below. */
+.fullMain { grid-template-rows: 1fr auto; }
+.processing {
+  align-self: center;
+  width: min(100%, 440px);
+  box-sizing: border-box;
+  padding: 24px clamp(20px, 6vw, 32px);
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+  animation: pp-fade-in 240ms ease-out both;
+}
+.processing .demo { justify-self: center; }
+.processingMark { display: grid; justify-items: center; gap: 28px; }
+.processingMark img { height: clamp(120px, 24svh, 200px); }
+.dots { display: flex; gap: 10px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--pp-primary); opacity: 0.35; animation: pp-dot 1.2s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+.processing .status { min-height: 0; }
+
+/* Paid: a fixed receipt look in every scheme — yellow-green to deeper green header (settles from full phone into a
+ * curved top), thin light check ring, compact heading; dark navy receipt with a boxed recipient/amount card. */
+.paidMain {
+  --pp-bg: #0f1420;
+  --pp-ink: #ffffff;
+  --pp-label: #b4bccb;
+  --pp-sub: #a3abbb;
+  --pp-secondary: #1f3550;
+  --pp-on-secondary: #cfe6fb;
+  --pp-danger: #ff8a80;
+  --pp-focus: #ffffff;
+  color-scheme: dark;
+  padding: 0 0 max(16px, env(safe-area-inset-bottom));
+  grid-template-rows: auto auto auto;
+  align-content: start;
+}
+.receipt { width: 100%; display: grid; justify-items: center; }
+.hero {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: clamp(220px, 38svh, 340px);
+  padding: max(32px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 44px max(24px, env(safe-area-inset-left));
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  color: #ffffff;
+  /* Darkest stop listed first; even the yellow-green top keeps white text above 4.5:1. */
+  background: linear-gradient(155deg, #4f8212 0%, #3f8219 40%, #2c7a2a 70%, #1d6125 100%);
+  border-radius: 0 0 50% 50% / 0 0 40px 40px;
+  animation: pp-hero 1000ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  position: relative;
+  overflow: hidden;
+}
+.hero > :not([aria-hidden="true"]), .hero > .check { position: relative; z-index: 1; }
+.hero h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 500; color: #ffffff; }
+/* Tap bursts: light dots released from the pointer, clipped by the hero's rounded overflow; no idle particles. */
+.taps { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.burst { position: absolute; width: 0; height: 0; }
+.burst i {
+  position: absolute;
+  left: calc(var(--s) / -2);
+  top: calc(var(--s) / -2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  animation: pp-burst 900ms cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+@keyframes pp-burst {
+  0% { opacity: 1; transform: translate(calc(var(--dx) * 0.12), calc(var(--dy) * 0.12)) scale(1.5); }
+  45% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 6px)) scale(0.4); }
+}
+.check { width: 60px; height: 60px; fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.check circle { stroke: rgba(255, 255, 255, 0.55); stroke-width: 2.5; }
+.receiptBody {
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 16px clamp(12px, 4vw, 20px) 0;
+  display: grid;
+  gap: 12px;
+  animation: pp-fade-in 300ms ease-out 650ms both;
+}
+.receiptBody p { margin: 0; }
+.receiptBody .demo { justify-self: center; font-size: 12px; padding: 4px 10px; }
+.receiptCard {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px 16px;
+  border-radius: 12px;
+  background: #1a2132;
+  border: 1px solid #2a3347;
+  text-align: left;
+}
+.receiptName { font-size: 17px; line-height: 1.3; color: #ffffff; }
+.receiptSub { font-size: 13px; line-height: 1.4; color: #b4bccb; }
+.receiptAmount { font-size: clamp(28px, 8.4vw, 32px); line-height: 1.2; margin-top: 8px !important; color: #ffffff; }
+.receiptNote { justify-self: center; max-width: 34ch; font-size: 13px; line-height: 1.5; text-align: center; color: var(--pp-label); }
+.receiptMark { display: block; height: 26px; width: auto; margin: 36px auto 4px; user-select: none; }
+.paidMain .fineBlock { text-align: left; }
+
+@keyframes pp-sheet-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes pp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pp-dot { 0%, 80%, 100% { opacity: 0.35; transform: none; } 40% { opacity: 1; transform: translateY(-6px); } }
+@keyframes pp-hero { 0%, 45% { min-height: 100svh; border-radius: 0; } }
+@keyframes pp-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .reveal, .status p, .skeleton, .processing, .hero, .receiptBody, .dots i { animation: none; }
+  .taps { display: none; }
+  .dots i { opacity: 1; }
+  .primary, .secondary, .tertiary { transition: none; }
+}

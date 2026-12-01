@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.next/
+coverage/
+.env
+.env.*
+!.env.example
+# Private signing keys and provider certificate bundles must stay local.
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+.DS_Store
+.local/
+playwright-report/
+test-results/
+!apps/web/public/test-results/
+!apps/web/public/test-results/regression.json
+# Generated from the canonical sourced briefing by the web prebuild step.
+apps/web/public/wallet-briefing.html

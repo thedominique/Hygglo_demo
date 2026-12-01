@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Dominique Hygglo Demo",
+    "slug": "dominique-hygglo-demo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#f2f2f2",
+    "plugins": [
+      ["expo-image-picker", { "photosPermission": "Choose photos of the item you want to rent out.", "cameraPermission": "Take photos of the item you want to rent out.", "microphonePermission": false }],
+      ["expo-location", { "locationWhenInUsePermission": "Suggest the nearest demo pickup city. Only the city is used, never your position." }]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.dominique.hygglodemo"
+    },
+    "android": {
+      "package": "dev.dominique.hygglodemo"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

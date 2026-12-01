@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Long-reach drywall sander — original demo illustration</title>
+  <desc id="desc">An original vector illustration of a powered long-reach drywall sander, with a round sanding head, pivot joint, telescopic pole, hand grips and dust-extraction hose. This is not a photograph of a listed item.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1"><stop stop-color="#f5f3ee"/><stop offset="1" stop-color="#e5e7e3"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="0"><stop stop-color="#596974"/><stop offset=".42" stop-color="#e3e8e9"/><stop offset=".7" stop-color="#b2bec2"/><stop offset="1" stop-color="#687881"/></linearGradient>
+    <linearGradient id="head" x2="0" y2="1"><stop stop-color="#dc7652"/><stop offset="1" stop-color="#a74732"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#background)"/>
+  <rect x="32" y="28" width="179" height="29" rx="14" fill="#fff" stroke="#c2cbc6"/>
+  <text x="121" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#425851">DEMO ILLUSTRATION</text>
+  <ellipse cx="418" cy="468" rx="248" ry="30" fill="#263f37" opacity=".14" filter="url(#shadow)"/>
+  <!-- Flexible dust extraction hose, distinct from the rigid telescopic pole. -->
+  <path d="M260 197 C300 185 308 254 359 278 L563 453 C610 494 668 470 701 502" fill="none" stroke="#3b4649" stroke-width="25" stroke-linecap="round"/>
+  <path d="M260 197 C300 185 308 254 359 278 L563 453 C610 494 668 470 701 502" fill="none" stroke="#7f8d90" stroke-width="27" stroke-dasharray="2 8" opacity=".75"/>
+  <!-- Telescopic extension, two hand grips and locking collars. -->
+  <path d="M278 218 L562 450" stroke="#52626c" stroke-width="24" stroke-linecap="round"/>
+  <path d="M278 216 L562 448" stroke="url(#metal)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M368 291 L460 366" stroke="#a6b4b9" stroke-width="12"/>
+  <path d="M325 256 L370 292" stroke="#27373c" stroke-width="34" stroke-linecap="round"/>
+  <path d="M327 252 L371 288" stroke="#576b70" stroke-width="7" stroke-linecap="round"/>
+  <path d="M446 356 L458 366" stroke="#26363b" stroke-width="29" stroke-linecap="round"/>
+  <path d="M491 393 L544 437" stroke="#27373c" stroke-width="36" stroke-linecap="round"/>
+  <path d="M495 389 L535 421" stroke="#667b80" stroke-width="6" stroke-linecap="round"/>
+  <path d="M545 437 L567 455" stroke="#b95a3e" stroke-width="31" stroke-linecap="round"/>
+  <rect x="520" y="411" width="14" height="8" rx="3" transform="rotate(40 527 415)" fill="#d97a50"/>
+  <!-- Articulated powered head and circular sanding pad. -->
+  <path d="M262 193 L289 220" stroke="#52666e" stroke-width="29" stroke-linecap="round"/>
+  <circle cx="272" cy="205" r="17" fill="#26383f" stroke="#8e9fa7" stroke-width="5"/>
+  <ellipse cx="223" cy="165" rx="100" ry="83" transform="rotate(-24 223 165)" fill="#26373b"/>
+  <ellipse cx="223" cy="159" rx="93" ry="76" transform="rotate(-24 223 159)" fill="#687776"/>
+  <ellipse cx="223" cy="153" rx="83" ry="66" transform="rotate(-24 223 153)" fill="#d8c69d" stroke="#efdfb9" stroke-width="5"/>
+  <g fill="#9c8c69"><circle cx="181" cy="144" r="7"/><circle cx="204" cy="117" r="7"/><circle cx="244" cy="118" r="7"/><circle cx="265" cy="144" r="7"/><circle cx="246" cy="178" r="7"/><circle cx="207" cy="189" r="7"/><circle cx="174" cy="173" r="7"/></g>
+  <path d="M196 138 C193 104 225 88 251 103 L276 125 C291 142 279 166 259 169 L222 163Z" fill="url(#head)" stroke="#8d4837" stroke-width="3"/>
+  <path d="M218 115 L246 127 M213 124 L242 136 M214 134 L241 146" stroke="#733c30" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="253" cy="151" r="10" fill="#2c3b40" stroke="#afbec3" stroke-width="3"/>
+  <path d="M150 189 Q190 227 250 207" fill="none" stroke="#1f2c30" stroke-width="9" stroke-linecap="round"/>
+  <text x="400" y="542" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="1" fill="#30483f">LONG-REACH DRYWALL SANDER</text>
+  <text x="400" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#53675f">Original demo artwork · Not a photograph of the listed item</text>
+</svg>

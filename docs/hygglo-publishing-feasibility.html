@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hygglo publishing feasibility</title>
+<link rel="stylesheet" href="/th.css">
+<style>
+.flow{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin:1rem 0}
+.flow div{border:1px solid var(--th-line);border-radius:var(--th-radius);padding:.5rem;background:var(--th-panel)}
+.flow .gap{border-style:dashed;border-color:var(--th-warn)}
+</style>
+</head>
+<body>
+<h1>Can our frontend create and publish listings on real Hygglo?</h1>
+<p class="muted">Research only, checked Sat 28 Nov 2026 on this machine. Public sources only; no login, no listing created, no private endpoints probed.</p>
+
+<div class="callout warn"><strong>TL;DR: No supported public publishing API found in this review. Custom direct publishing needs Hygglo-approved integration access and written permission.</strong>
+<ul>
+<li><strong>Confirmed:</strong> hygglo.se has a listing flow ("Skapa annons") for its own web and mobile app. Its terms are in force from 2026-03-17.</li>
+<li><strong>Not found in public sources:</strong> a public API, developer portal, OAuth, bulk or merchant listing tool, or deep-link spec. Bounded searches and the site's own pages turned up none. A private partnership cannot be ruled out.</li>
+<li><strong>Partnership page</strong> only says to email hej@hygglo.se. It is not an API programme.</li>
+<li><strong>Our demo is not connected to Hygglo.</strong> It is a separate Next/Express/Postgres app with fictional data. Optional OpenAI drafting helps prepare our own listings; it does not provide access to Hygglo. Live AI availability depends on our demo's configuration and usage limits.</li>
+<li><strong>Interview advice:</strong> a possible concept is "draft, then you paste it into Hygglo" (not built yet), labelled unofficial. Do not call it a Hygglo integration.</li>
+</ul></div>
+
+<h2>What we found</h2>
+<div class="grid">
+<div class="card"><h3>Confirmed</h3><ul>
+<li>Users register in Hygglo's app and publish ads themselves (terms 2.1, 3.x).</li>
+<li>Terms 3.4: one item per ad, one ad per item. 3.6: one best-fit category. 3.7: no external links in ads. 3.8: Hygglo may refuse or stop unrealistic ads.</li>
+<li>Terms 9.2: users may not let outsiders use the Service in their name.</li>
+<li>Terms 9.6: Hygglo gets a broad licence to user content.</li>
+<li>Terms 7.1: seller fee 20% of the rent.</li>
+</ul></div>
+<div class="card"><h3>Not found in public sources</h3><ul>
+<li>Any publishing API, SDK, OAuth scopes, sandbox, rate limits, idempotency.</li>
+<li>Media, category, price, location and availability rules at API level.</li>
+<li>Whether business or bulk accounts can import listings.</li>
+<li>Whether third-party apps may publish for users at all.</li>
+</ul></div>
+</div>
+<div class="callout"><strong>Reading of the terms, not legal advice.</strong> Nothing I read names bots, scraping or third-party clients. Clause 9.2 and the IP clause (use of app content beyond what is needed to use the Service needs written consent) point toward asking first. I am not claiming a blanket ban. The terms are in Swedish. I only read the parts I cite.</div>
+
+<h2>Original Hygglo vs Fat Llama</h2>
+<p>Hygglo AB (Sweden) acquired UK-based Fat Llama in August 2022 (about $41.5M, per press). Hygglo's UK page says both now run under the Hygglo brand. Everything here uses the Swedish terms for hygglo.se. I did not research Fat Llama's separate terms or any older Fat Llama API. If one existed, it would not be evidence for hygglo.se.</p>
+
+<h2>Options</h2>
+<div class="scroll"><table>
+<thead><tr><th>Path</th><th>Possible now?</th><th>Needs</th><th>Risk</th></tr></thead>
+<tbody>
+<tr><td>A. Official API, our own frontend</td><td><span class="badge warn">Unknown</span></td><td>Written permission, credentials, scopes, owner consent, test environment</td><td>Depends on the terms Hygglo grants</td></tr>
+<tr><td>B. Assisted draft; the owner pastes and uploads in Hygglo</td><td><span class="badge ok">Possible concept</span></td><td>Nothing from Hygglo. We would still need to build an export or copy button. The owner uploads their own photos by hand. Drafts should follow the ad rules.</td><td>Lower, since the owner publishes in Hygglo themselves</td></tr>
+<tr><td>C. Deep link into Hygglo</td><td><span class="badge warn">Not documented</span></td><td>An official link format</td><td>Depends on what Hygglo documents</td></tr>
+<tr><td>D. Automating the logged-in web app or app internals</td><td><span class="badge bad">Not recommended</span></td><td>Unsupported; may conflict with 9.2 (acting in a user's name) and Hygglo's access rules</td><td>Risk of account restriction (12.1 gives Hygglo discretion), breakage, privacy exposure</td></tr>
+</tbody></table></div>
+
+<h2>Architecture</h2>
+<figure>
+<div class="flow" role="img" aria-label="Our frontend talks to our API and Postgres, with optional OpenAI drafting. There is no connection to Hygglo. A dashed box marks the Hygglo publishing API, none found in public sources.">
+<div>Next.js frontend</div><div>Express API</div><div>Postgres (demo data)</div><div>Title-based rules; optional OpenAI drafting</div>
+<div class="gap">Hygglo publishing API: <strong>none found publicly; would need Hygglo approval</strong></div>
+</div>
+<figcaption>Today there is no line to Hygglo. A private API is unknown; "none found" is not "does not exist".</figcaption>
+</figure>
+
+<h2>What we need from Hygglo</h2>
+<ul>
+<li>Written permission to build a client that publishes listings.</li>
+<li>Credentials, OAuth flow, scopes, and the listing owner's consent model.</li>
+<li>Field rules: media (types, size, count), categories, price and currency, location, availability.</li>
+<li>Moderation or approval states, and how rejections are reported.</li>
+<li>Idempotency, rate limits, a test environment, and branding rules.</li>
+</ul>
+
+<h2>Privacy brief (not legal certainty)</h2>
+<p>Hygglo says it is controller for its users' data (terms 13.1) and may not want contact data used outside the Service (9.4). A client would handle seller identity, address and photos. Agree the controller and processor roles with Hygglo; a data processing agreement is needed if we act as a processor. Keep data minimal, keep personal numbers out of drafts, and get clear consent. Hygglo is not party to rental contracts (1.2). Confirm GDPR roles with Hygglo and counsel.</p>
+
+<h2>Questions and email draft (not sent)</h2>
+<div class="card"><p><strong>To:</strong> hej@hygglo.se<br><strong>Subject:</strong> Does Hygglo offer an API or partner programme for creating listings?</p>
+<p>Hej Hygglo,</p>
+<p>I'm building an independent, non-commercial demo of a rental front end. It is not affiliated with Hygglo. I would like to know whether my users could create and publish listings on hygglo.se through a supported route.</p>
+<ol>
+<li>Is there an official API or partner programme for creating and publishing listings? If so, who can apply?</li>
+<li>Is automation or a third-party client allowed with the owner's consent? What written permission is needed?</li>
+<li>Which authentication, scopes and test environment exist?</li>
+<li>What are the media, category, price, location and availability rules, and the moderation and rate limits?</li>
+<li>Are there supported deep links or prefilled create-listing links?</li>
+<li>What branding and data-protection terms apply?</li>
+</ol>
+<p>Tack,<br>[name]</p></div>
+
+<h2>Recommendation for the interview demo</h2>
+<p>Keep the demo labelled "independent, not affiliated". Present option B as a concept, not a built feature: drafted title and description that the owner copies into Hygglo and then uploads their own photos. Say plainly that real publishing needs Hygglo-approved access, and that no public publishing API was found.</p>
+
+<h2>Sources</h2>
+<div class="scroll"><table>
+<thead><tr><th>Source</th><th>Date</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.hygglo.se/tos">Hygglo Allmänna villkor</a></td><td>In force 2026-03-17</td><td>Official</td></tr>
+<tr><td><a href="https://www.hygglo.se/about-us/partnerships">Partnerskap</a></td><td>Undated</td><td>Official</td></tr>
+<tr><td><a href="https://www.hygglo.se/">hygglo.se start page</a></td><td>Checked 2026-11-28</td><td>Official</td></tr>
+<tr><td><a href="https://hygglo.com/uk/about-us">Hygglo UK about</a></td><td>Undated</td><td>Official</td></tr>
+<tr><td><a href="https://tech.eu/2022/08/16/swedish-hygglo-fattens-portfolio-with-london-based-fat-llama-for-415-million/">tech.eu: acquisition</a></td><td>2022-08-16</td><td>Secondary</td></tr>
+<tr><td><a href="https://schibsted.com/news/hygglo-merges-with-british-fat-llama/">Schibsted: merger</a></td><td>2022-08-18</td><td>Secondary (investor)</td></tr>
+</tbody></table></div>
+<p class="muted">Method: five web searches plus fetches of the pages above. The first search for API, developer and partner terms returned nothing from Hygglo. I also tried two guessed URLs (/developers and /api on hygglo.se, and developer.hygglo.se); they gave 404 or no host, which proves nothing. Not verified: the app's in-product help and FAQ, the privacy policy, and Fat Llama's terms. Live verification is limited to reading public pages.</p>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; padding-bottom: 48px; line-height: 1.5; }
+.page > * { min-width: 0; }
+.page h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; margin: 0; }
+.page code { background: var(--surface-subtle, #f0f0f0); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.hero { display: grid; gap: 8px; max-width: 78ch; }
+.kicker, .meta { color: var(--ink-muted, #595959); font-size: 15px; margin: 0; }
+.scope { padding: 28px 32px; }
+@media (max-width: 520px) { .scope { padding: 20px; } }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs a { padding: 8px 16px; border-radius: 999px; background: var(--surface-subtle, #f0f0f0); text-decoration: none; font-weight: 500; font-size: 14px; }
+.tabs a[aria-current="page"] { background: var(--action, #0a0a0a); color: var(--on-action, #fff); }
+.tabs a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

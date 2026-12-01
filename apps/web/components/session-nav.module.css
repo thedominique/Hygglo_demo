@@ -1,0 +1,35 @@
+.group { display: inline-flex; align-items: center; gap: var(--space-2); }
+.menu { position: relative; }
+.trigger { display: flex; align-items: center; justify-content: center; width: var(--control-sm); height: var(--control-sm); border: 0; box-shadow: var(--shadow-card); background: var(--surface); color: var(--ink); border-radius: var(--radius-pill); cursor: pointer; list-style: none; }
+.trigger::-webkit-details-marker { display: none; }
+.trigger:hover { box-shadow: var(--shadow-lift); }
+.trigger:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.accountLink { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--control-sm); height: var(--control-sm); border-radius: 50%; background: var(--surface); }
+.unreadDot { position: absolute; right: -2px; top: -2px; width: 12px; height: 12px; background: var(--danger); border: 0; box-shadow: none; border-radius: 50%; }
+.arrow { width: 16px; height: 16px; }
+.arrow { transition: transform 200ms cubic-bezier(.2, .7, .2, 1); }
+.menu[open]:not([data-state="closing"]) .arrow { transform: rotate(180deg); }
+.dropdown { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(260px, calc(100vw - 32px)); padding: var(--space-2); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-overlay); display: grid; gap: 2px; transform-origin: top right; }
+.menu[open] .dropdown { animation: menu-in 180ms cubic-bezier(.2, .7, .2, 1); }
+.menu[data-state="closing"] .dropdown { animation: menu-out 180ms ease-in forwards; pointer-events: none; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes menu-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .menu[open] .dropdown, .menu[data-state="closing"] .dropdown { animation: none; } .arrow { transition: none; } }
+.menu .dropdown a, .logout { display: flex; align-items: center; min-height: var(--control-sm); text-decoration: none; text-align: left; padding: 0 var(--space-4); border-radius: var(--radius-pill); color: var(--ink); background: transparent; font-size: 14px; font-weight: 500; }
+.menu .dropdown a:hover, .logout:hover { background: var(--surface-subtle); }
+.identity { padding: var(--space-2) var(--space-4) var(--space-3); font-weight: 500; font-size: 14px; border-bottom: 1px solid var(--line); margin-bottom: var(--space-1); }
+.identity small { display: block; font-weight: 400; color: var(--ink-muted); font-size: 12px; margin-top: 2px; }
+.logout { border: 0; cursor: pointer; width: 100%; }
+.logout:disabled { cursor: wait; }
+.notice { color: var(--ink-muted); font-size: 12px; max-width: 230px; padding: var(--space-1); }
+
+.sheetAccount { display: grid; gap: 2px; }
+.sheetRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--touch-min); padding: 0 var(--space-4); border-radius: var(--radius-pill); background: transparent; color: var(--ink); text-decoration: none; text-align: left; font-size: 16px; font-weight: 500; cursor: pointer; }
+.sheetRow:hover { background: var(--surface-subtle); }
+.sheetBadge { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--danger-soft); color: var(--danger); font-size: 12px; }
+.accountLink::before, .trigger::before { content: ""; position: absolute; inset: -4px; }
+.trigger { position: relative; }
+
+/* Inside .hd-nav (specificity of `.hd-nav a` is 0,1,1) the avatar link keeps its own size and look. */
+.group .accountLink, .group .accountLink:hover { display: inline-flex; padding: 0; height: var(--control-sm); width: var(--control-sm); background: var(--surface); }
+.identity > span { margin-right: var(--space-2); vertical-align: middle; width: 28px; height: 28px; }

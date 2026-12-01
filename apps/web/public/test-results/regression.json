@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-28T16:51:28.848Z",
+  "source": {
+    "commit": "1b78ed8b5970cec0d842d40e4114cb3f62957de6",
+    "dirty": false
+  },
+  "environment": {
+    "description": "Local developer machine: production build, mocked API fixtures, headless Chromium. Not a live-service, CI or deployed-site verification.",
+    "node": "v24.21.0",
+    "browser": "Chromium (headless)",
+    "viewports": [
+      390,
+      1280
+    ]
+  },
+  "suites": [
+    {
+      "id": "unit",
+      "title": "Focused unit regressions",
+      "description": "Fast tests of application logic with no browser or server: date-range selection, saved search defaults and approval indicators. Each case calls the real helper functions and asserts the result.",
+      "cases": [
+        {
+          "name": "regression: a fresh catalogue never silently selects rental dates",
+          "viewport": null,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "regression: one calendar click is one day; a later click extends inclusively",
+          "viewport": null,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "regression: approval dot means a funded owner action, not an unread chat",
+          "viewport": null,
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "browser",
+      "title": "Browser regressions against production build (mocked APIs)",
+      "description": "Builds the production app, serves it next to a local fixture API and drives it in headless Chromium at phone and desktop widths. Every browser request is mocked; any unmocked request, external host or payment/booking mutation is blocked and counted as a failure.",
+      "cases": [
+        {
+          "name": "catalogue: Any dates, one disclaimer, result-header Sort, no duplicate currency/demo labels",
+          "viewport": 390,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "listing: removed standalone Swish link and explanatory payment paragraph stay absent",
+          "viewport": 390,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "dates: no preset, keyboard first click gives one day, later click gives two days, blocked stays disabled",
+          "viewport": 390,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "checkout: Escape restores focus, reduced motion and closing never sends payment",
+          "viewport": 390,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "no chats: owner has no contact actions and old chat routes lead to account requests",
+          "viewport": 390,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "listing owner: no Save heart beside owner and no own-listing favorite control",
+          "viewport": 390,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "fixture isolation: no unexpected APIs, external requests or browser exceptions",
+          "viewport": 390,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "catalogue: Any dates, one disclaimer, result-header Sort, no duplicate currency/demo labels",
+          "viewport": 1280,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "listing: removed standalone Swish link and explanatory payment paragraph stay absent",
+          "viewport": 1280,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "dates: no preset, keyboard first click gives one day, later click gives two days, blocked stays disabled",
+          "viewport": 1280,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "checkout: Escape restores focus, reduced motion and closing never sends payment",
+          "viewport": 1280,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "no chats: owner has no contact actions and old chat routes lead to account requests",
+          "viewport": 1280,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "listing owner: no Save heart beside owner and no own-listing favorite control",
+          "viewport": 1280,
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "fixture isolation: no unexpected APIs, external requests or browser exceptions",
+          "viewport": 1280,
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "note": null
+    }
+  ]
+}

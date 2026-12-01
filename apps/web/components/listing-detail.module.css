@@ -1,0 +1,46 @@
+/* The return link sits at the content's left edge, in flow. */
+.back { display: flex; justify-content: flex-start; min-width: 0; }
+.layout { display: grid; gap: var(--space-6); align-items: start; margin-top: var(--space-4); }
+.card { min-width: 0; background: var(--surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); padding: var(--space-2); overflow: hidden; }
+.content { display: grid; gap: var(--space-4); padding: var(--space-4); }
+.category { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; color: var(--ink-muted); font-size: 14px; }
+.description { color: var(--ink-muted); font-size: 16px; line-height: 1.5; white-space: pre-line; }
+.facts { margin: 0; gap: var(--space-2); }
+.facts :global(.hd-fact) { padding: var(--space-3) var(--space-2); }
+.facts dd { overflow-wrap: anywhere; font-size: 15px; }
+.note { color: var(--ink-muted); font-size: 14px; line-height: 1.5; }
+.swish { display: grid; gap: var(--space-2); }
+.ownerSlot { min-width: 0; }
+.related { margin-top: var(--space-8); display: grid; gap: var(--space-3); }
+.relatedGrid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+@media (max-width: 1023px) { .page { padding-bottom: calc(var(--control-lg) + var(--space-8) + env(safe-area-inset-bottom)); } }
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(340px, 380px); }
+  .sticky { position: sticky; top: var(--space-4); }
+  .content { padding: var(--space-6); }
+}
+
+/* Arrival: the item card and related row settle in once (opacity + 6px) while
+   the Back link stays put. The booking column only fades: a transform there
+   would re-anchor its fixed mobile bar mid-animation. Never blocks input,
+   never fades anything out. Reduced motion: no animation at all. */
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes arrive-fade { from { opacity: 0; } to { opacity: 1; } }
+.page:not([aria-busy]) .card, .page:not([aria-busy]) > .related { animation: arrive .24s cubic-bezier(.2, .7, .2, 1) backwards; }
+.page:not([aria-busy]) .sticky { animation: arrive-fade .24s ease-out 40ms backwards; }
+.page:not([aria-busy]) > .related { animation-delay: 80ms; }
+@media (prefers-reduced-motion: reduce) { .page .card, .page .sticky, .page > .related { animation: none; } }
+
+/* Loading placeholder in the detail's own geometry (shared .hd-skeleton look). */
+.loadingStatus { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skBack { width: 196px; height: 48px; border-radius: var(--radius-pill); }
+.skGallery { aspect-ratio: 4 / 3; max-height: 600px; border-radius: var(--radius-xl); }
+.skCategory { width: 30%; height: 20px; }
+.skTitle { width: 70%; height: 36px; }
+.skLines { display: grid; gap: var(--space-2); }
+.skLines > * { height: 18px; }
+.skShort { width: 55%; }
+.skFacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.skFacts > * { height: 68px; border-radius: var(--radius); }
+.skPanel { display: none; height: 555px; border-radius: var(--radius-xl); }
+@media (min-width: 1024px) { .skTitle { height: 42px; } .skPanel { display: block; } }

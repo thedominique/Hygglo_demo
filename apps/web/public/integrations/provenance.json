@@ -1,0 +1,31 @@
+{
+  "retrievedOn": "2026-11-28",
+  "note": "Official brand files, stored unmodified. Marks belong to their owners; no affiliation, partnership or endorsement is implied.",
+  "providers": {
+    "swish": {
+      "owner": "Getswish AB",
+      "guidelines": ["https://www.swish.nu/marketing-toolbox/logotype", "https://www.swish.nu/marketing-toolbox/general-guidelines"],
+      "restrictions": "Never edit, cover or distort the logo. Use on white or very light background; use the white-text variant on dark backgrounds. Keep ample white space around the logo. Third-party gambling and external marketing use needs approval."
+    },
+    "bankid": {
+      "owner": "Finansiell ID-Teknik BID AB",
+      "guidelines": ["https://www.bankid.com/en/news-press/trademark-rules/the-logotype"],
+      "restrictions": "Shown only to name the service. The web simulator is not BankID and proves no identity; no affiliation or endorsement is implied. Do not edit, recolour or distort the logo."
+    },
+    "openai": {
+      "owner": "OpenAI",
+      "guidelines": ["https://openai.com/brand/"],
+      "restrictions": "Use unaltered, only for genuine OpenAI services. Do not stretch, crop, recolour, mask or add effects. Do not imply endorsement or partnership. Do not feature more prominently than own brand. Blossom must not be primary branding; wordmark used. Permission requests: partnercomms@openai.com."
+    }
+  },
+  "files": [
+    {"file": "swish-primary-light.svg", "provider": "swish", "type": "image/svg+xml", "width": 420, "height": 566, "surface": "light", "sha256": "8311864d27adc8612f7c612d33476d810e147f5505ebd09f0a9f04bbd5b0309a", "source": "https://images.ctfassets.net/zrqoyh8r449h/5GbG7IIOYRj1a5CLNDKTmt/e750b880a1803c08b61ab4839caad6d7/Swish_Logo_Primary_Light_BG.svg"},
+    {"file": "swish-primary-dark.svg", "provider": "swish", "type": "image/svg+xml", "width": 420, "height": 566, "surface": "dark", "sha256": "2e54728354352ead29bd35c8263ce6a808222a1806685621398ec6758be5955c", "source": "https://images.ctfassets.net/zrqoyh8r449h/1cCQGlAmciBGzF5kpeNfVg/dff386513336c9e8869c0985b5613e22/Swish_Logo_Primary_Dark_BG.svg"},
+    {"file": "swish-secondary-light.svg", "provider": "swish", "type": "image/svg+xml", "width": 577.62, "height": 175.83, "surface": "light", "sha256": "39d78e0da71e831eed2032f7e60916479946be3d786e0029d4ad0e009a935201", "source": "https://images.ctfassets.net/zrqoyh8r449h/7AzA61NRzHPYN3VTsvbWvv/a746f2b69ece1307c3ddb2081f893089/Swish_Logo_Secondary_Light_BG.svg"},
+    {"file": "swish-secondary-dark.png", "provider": "swish", "type": "image/png", "width": 2000, "height": 609, "surface": "dark", "sha256": "74f07fb54fabdc43bbd6d4f727c9d56847a9066565ca48f70fbf721c3507c2c6", "source": "https://images.ctfassets.net/zrqoyh8r449h/6q1uVUC3T7NZYzyRItsYvY/9e98fc846112f03bd7cc476cad5dbb22/Swish_Logo_Secondary_Dark_BG_P3.png"},
+    {"file": "bankid-logo-light.svg", "provider": "bankid", "type": "image/svg+xml", "width": 316.01, "height": 298.8, "surface": "light", "sha256": "0cb81a1d447c639f93ee737ddd495de44ac0cbf201bc6ce3e204734578816949", "source": "https://www.bankid.com/assets/logo-bank-id-Bw0xWKml.svg", "retrievedOn": "2026-11-29"},
+      {"file": "bankid-logo-white.svg", "provider": "bankid", "type": "image/svg+xml", "width": 316.01, "height": 298.8, "surface": "dark", "sha256": "8e9c08daa2a40a92aa9b49bcc903c51dabcc0e82ea66b86353bd2f81bca90820", "source": "https://www.bankid.com/assets/logo-bank-id-white-DLYBSMj-.svg", "retrievedOn": "2026-11-29"},
+      {"file": "openai-wordmark-black.svg", "provider": "openai", "type": "image/svg+xml", "width": 1212, "height": 542, "surface": "light", "sha256": "6b5116a32769087308e1acee6f5f593e8989addc760f69dd37f59e54a3926d2d", "source": "https://cdn.openai.com/brand/openai-logos.zip (OpenAI-logos/SVGs/OAI_OpenAI_Wordmark_Black.svg)"},
+    {"file": "openai-wordmark-white.svg", "provider": "openai", "type": "image/svg+xml", "width": 1212, "height": 542, "surface": "dark", "sha256": "5dcfbca5f600edbd05a25ae0c290d8a197656d3caeb4bdc2e0e25d2508972ada", "source": "https://cdn.openai.com/brand/openai-logos.zip (OpenAI-logos/SVGs/OAI_OpenAI_Wordmark_White.svg)"}
+  ]
+}

@@ -1,0 +1,35 @@
+/* Listing removal + account deletion controls. Quiet by default; red only where a removal is confirmed. */
+.ownerRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.trigger { color: var(--ink-muted); }
+.trigger:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
+
+.dialog { box-sizing: border-box; width: min(440px, calc(100vw - var(--space-8))); max-height: calc(100dvh - var(--space-8)); margin: auto; overflow-y: auto; border: 0; border-radius: var(--radius-xl); padding: var(--space-6); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-overlay); }
+.dialog::backdrop { background: var(--photo-scrim); }
+.title { margin: 0 0 var(--space-3); font-size: 18px; font-weight: 500; line-height: 26px; }
+.body { display: grid; gap: var(--space-3); font-size: 15px; line-height: 22px; }
+.body p { margin: 0; overflow-wrap: anywhere; }
+.facts { margin: 0; padding-left: var(--space-6); display: grid; gap: var(--space-2); color: var(--ink-muted); }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); }
+.confirm { background: var(--surface); color: var(--danger); border-color: var(--danger); }
+.confirm:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--danger-soft); }
+.confirm[aria-disabled="true"] { cursor: progress; }
+.check { display: flex; align-items: flex-start; gap: var(--space-3); margin-top: var(--space-4); font-size: 15px; line-height: 22px; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--ink); }
+.error { margin-top: var(--space-4); color: var(--danger); background: var(--danger-soft); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: 14px; line-height: 21px; }
+.error p { margin: 0; }
+.error p + p { margin-top: var(--space-2); }
+.error a { color: inherit; font-weight: 500; }
+
+.settings { display: grid; gap: var(--space-2); justify-items: start; margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.settingsTitle { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+.settingsText { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); max-width: 52ch; }
+
+.notice { position: relative; margin: 0 0 var(--space-4); padding: var(--space-3) calc(var(--space-4) + 36px) var(--space-3) var(--space-4); color: var(--success); background: var(--success-soft); border-radius: var(--radius-md); line-height: 22px; }
+.dismiss { position: absolute; top: 50%; right: var(--space-2); transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+
+.dialog :where(button, a, input):focus-visible, .ownerRow :where(a, button):focus-visible, .settings button:focus-visible, .dismiss:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 639px) {
+  .dialog { width: calc(100vw - var(--space-4)); padding: var(--space-4); padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }
+  .actions > button { flex: 1; }
+}

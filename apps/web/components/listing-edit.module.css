@@ -1,0 +1,40 @@
+.panel { box-sizing: border-box; max-width: 680px; margin: var(--space-8) auto var(--space-12); padding: var(--space-8); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); display: grid; gap: var(--space-6); }
+.panel h1, .panel p { margin: 0; }
+.form, .form fieldset, .availability, .photoField { display: grid; gap: var(--space-4); min-width: 0; }
+.form fieldset { border: 0; margin: 0; padding: 0; gap: var(--space-6); }
+.form fieldset:disabled { opacity: .65; }
+.form input, .form select { min-width: 0; width: 100%; box-sizing: border-box; }
+.form textarea { min-height: 160px; padding: var(--space-4) var(--space-6); border-radius: var(--radius-lg); resize: vertical; }
+.form :focus-visible, .panel a:focus-visible, .ownerActions a:focus-visible { outline: 2px solid var(--focus); outline-offset: var(--space-1); }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.hint { color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+.choices, .actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.choices > button { min-height: var(--touch-min); }
+.choices > button[aria-pressed="true"] { border-color: var(--ink); }
+.actions { justify-content: flex-end; }
+.galleryFrame { overflow: hidden; transition: height 240ms ease; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.gallery > * { animation: photo-in 240ms ease both; }
+@keyframes photo-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-4px); transition: grid-template-rows 240ms ease, opacity 180ms ease, transform 240ms ease; }
+.reveal[data-open="true"] { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.revealInner { min-height: 0; overflow: hidden; }
+.photoField > .reveal { margin-top: calc(-1 * var(--space-4)); }
+.photoField > .reveal > .revealInner > button { margin-top: var(--space-4); }
+.gallery > div { display: grid; min-width: 0; gap: var(--space-1); }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); background: var(--surface-subtle); }
+.gallery button { min-height: var(--touch-min); }
+.panel .form input.hidden { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.error { color: var(--danger); background: var(--danger-soft); padding: var(--space-4); border-radius: var(--radius-md); line-height: 24px; }
+.error p { margin-top: var(--space-3); }
+.ownerActions { display: grid; gap: var(--space-3); justify-items: start; margin-block: var(--space-4); }
+.success { margin: 0; color: var(--success); background: var(--success-soft); padding: var(--space-4); border-radius: var(--radius-md); line-height: 24px; }
+@media (max-width: 639px) {
+  .panel { margin: var(--space-4) 0 var(--space-8); padding: var(--space-6); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .choices > button { max-width: 100%; white-space: normal; text-align: center; }
+  .actions { flex-wrap: nowrap; }
+  .actions > button { flex: 1; padding-inline: var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) { .galleryFrame, .reveal { transition: none; } .gallery > * { animation: none; } }

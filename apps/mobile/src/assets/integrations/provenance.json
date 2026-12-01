@@ -1,0 +1,7 @@
+{
+  "note": "Official brand files converted unchanged from the SVGs in apps/web/public/integrations (see provenance.json there for owners, source URLs and usage restrictions). Only rasterised to PNG (no recolour, crop or redraw); shown on a fixed white chip as the light-surface variants require. Marks belong to their owners; no affiliation, partnership or endorsement is implied.",
+  "files": [
+    { "file": "swish-secondary-light.png", "provider": "swish", "derivedFrom": "apps/web/public/integrations/swish-secondary-light.svg", "sourceSha256": "39d78e0da71e831eed2032f7e60916479946be3d786e0029d4ad0e009a935201", "guidelines": ["https://www.swish.nu/marketing-toolbox/logotype", "https://www.swish.nu/marketing-toolbox/general-guidelines"] },
+    { "file": "openai-wordmark-black.png", "provider": "openai", "derivedFrom": "apps/web/public/integrations/openai-wordmark-black.svg", "sourceSha256": "6b5116a32769087308e1acee6f5f593e8989addc760f69dd37f59e54a3926d2d", "guidelines": ["https://openai.com/brand/"] }
+  ]
+}

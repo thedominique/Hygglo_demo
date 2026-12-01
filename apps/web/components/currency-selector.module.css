@@ -1,0 +1,17 @@
+.root { position: relative; color: #000; font-size: 14px; }
+.summary { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 9px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; list-style: none; }
+.summary::-webkit-details-marker { display: none; }
+.summary:hover, .root[open] .summary { background: #fff; }
+.summaryNote { font-size: 11px; font-weight: 500; }
+.panel { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 32px); padding: 20px; background: #fff; border: 1px solid #dedede; border-radius: 20px; box-shadow: 0 12px 36px #00000018; display: grid; gap: 12px; }
+.panel label { font-size: 14px; font-weight: 600; }
+.select { width: 100%; min-height: 44px; border: 1px solid #d4d4d4; border-radius: 12px; padding: 0 10px; background: #f7f7f7; color: #000; font: inherit; }
+.autoButton { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.autoButton:hover { background: #262626; }
+.autoButton:disabled { background: #6b6b6b; cursor: progress; }
+.explanation { margin: 0; font-size: 12px; line-height: 1.5; color: #595959; }
+.notice { display: grid; gap: 8px; margin: 0; padding-top: 10px; border-top: 1px solid #e6e6e6; color: #454545; font-size: 12px; line-height: 1.5; }
+.notice p { margin: 0; }
+.retry { justify-self: start; min-height: 32px; padding: 4px 0; border: 0; background: transparent; color: #000; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.summary:focus-visible, .select:focus-visible, .autoButton:focus-visible, .retry:focus-visible { outline: 3px solid #0a64ff; outline-offset: 3px; }
+@media (max-width: 480px) { .summary { padding-inline: 10px; } .panel { position: fixed; top: 112px; left: 16px; right: 16px; width: auto; max-height: calc(100dvh - 140px); overflow: auto; } }

@@ -1,0 +1,13 @@
+.git
+**/node_modules
+**/dist
+**/.next
+**/.env
+**/.env.*
+**/*.log
+**/coverage
+.local
+test-results
+!apps/web/public/test-results
+!apps/web/public/test-results/regression.json
+playwright-report

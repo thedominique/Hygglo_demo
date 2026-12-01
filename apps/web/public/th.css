@@ -1,0 +1,695 @@
+/* Page stylesheet served at /th.css. Edit this file directly. */
+
+:root {
+   --th-motion-press-in: 90ms;
+   --th-motion-press-out: 240ms;
+   --th-motion-fade: 180ms;
+   --th-motion-home-composer: 450ms;
+   --th-motion-home-path: 260ms;
+   --th-motion-rail-arrive: 400ms;
+   --th-motion-rail-shift: 420ms;
+   --th-motion-rail-stagger: 40ms;
+   --th-motion-home-stagger: 25ms;
+   --th-motion-session-open: 440ms;
+   --th-motion-session-close: 450ms;
+   --th-motion-content-copy: 150ms;
+   --th-motion-row-stagger: 35ms;
+   --th-motion-rail-switch-out: 160ms;
+   --th-motion-rail-switch-in: 300ms;
+   --th-motion-rail-mark: 160ms;
+   --th-motion-rail-leave: 150ms;
+   --th-motion-rail-lift: 100ms;
+   --th-motion-rail-reorder: 380ms;
+   --th-motion-rail-settle: 200ms;
+   --th-motion-rail-close-badge: 160ms;
+   --th-motion-rail-close: 200ms;
+   --th-motion-rail-close-shift: 360ms;
+   --th-motion-rail-pass: 80ms;
+   --th-motion-rail-close-gap: 120ms;
+   --th-motion-stack-open: 420ms;
+   --th-motion-stack-close: 320ms;
+   --th-motion-stack-tile: 440ms;
+   --th-motion-stack-tile-close: 300ms;
+   --th-motion-stack-close-stagger: 30ms;
+   --th-motion-stack-label: 180ms;
+   --th-motion-stack-label-close: 80ms;
+   --th-motion-project-open: 440ms;
+   --th-motion-project-close: 400ms;
+   --th-motion-project-stagger: 20ms;
+   --th-motion-project-step-back: 240ms;
+   --th-motion-project-step-return: 270ms;
+   --th-motion-project-return-stagger: 15ms;
+   --th-motion-activity-neck-open: 160ms;
+   --th-motion-activity-open: 320ms;
+   --th-motion-activity-close: 220ms;
+   --th-motion-activity-neck-close: 180ms;
+   --th-motion-activity-column-open: 420ms;
+   --th-motion-activity-column-close: 380ms;
+   --th-motion-files-open: 420ms;
+   --th-motion-files-close: 380ms;
+   --th-motion-signin-open: 460ms;
+   --th-motion-signin-path: 360ms;
+   --th-motion-signin-disc: 340ms;
+   --th-motion-signin-continue: 200ms;
+   --th-motion-signin-home: 450ms;
+   --th-motion-signin-stagger: 40ms;
+   --th-motion-dialog-open: 420ms;
+   --th-motion-output-open: 440ms;
+   --th-motion-dialog-close: 380ms;
+   --th-motion-dialog-glow: 540ms;
+   --th-motion-log-scroll-rest: 800ms;
+   --th-motion-log-scroll-fade: 200ms;
+   --th-motion-conn-grace: 800ms;
+   --th-motion-conn-in: 200ms;
+   --th-motion-conn-out: 200ms;
+   --th-motion-conn-crossfade: 120ms;
+   --th-motion-conn-loop: 1600ms;
+   --th-motion-conn-join: 240ms;
+   --th-motion-conn-hold: 400ms;
+   --th-motion-conn-split: 240ms;
+   --th-motion-conn-pulse: 2000ms;
+   --th-ease-soft: linear(0 0%, 0.0255 3.13%, 0.0897 6.25%, 0.1775 9.38%, 0.2773 12.5%, 0.3806 15.63%, 0.4812 18.75%, 0.5753 21.88%, 0.6603 25%, 0.735 28.13%, 0.7991 31.25%, 0.8527 34.38%, 0.8967 37.5%, 0.9318 40.63%, 0.9593 43.75%, 0.9801 46.88%, 0.9953 50%, 1.006 53.13%, 1.0131 56.25%, 1.0173 59.38%, 1.0194 62.5%, 1.0199 65.63%, 1.0193 68.75%, 1.018 71.88%, 1.0162 75%, 1.0142 78.13%, 1.0121 81.25%, 1.0101 84.38%, 1.0083 87.5%, 1.0066 90.63%, 1.0051 93.75%, 1.0039 96.88%, 1 100%);
+   --th-ease-bouncy: linear(0 0%, 0.0402 3.13%, 0.1405 6.25%, 0.2745 9.38%, 0.4215 12.5%, 0.5663 15.63%, 0.6986 18.75%, 0.8124 21.88%, 0.9048 25%, 0.9755 28.13%, 1.026 31.25%, 1.0587 34.38%, 1.0767 37.5%, 1.0833 40.63%, 1.0815 43.75%, 1.0741 46.88%, 1.0634 50%, 1.0513 53.13%, 1.0391 56.25%, 1.0277 59.38%, 1.0178 62.5%, 1.0096 65.63%, 1.0033 68.75%, 0.9987 71.88%, 0.9956 75%, 0.9939 78.13%, 0.9931 81.25%, 0.9931 84.38%, 0.9936 87.5%, 0.9945 90.63%, 0.9955 93.75%, 0.9965 96.88%, 1 100%);
+   --th-ease-snappy: linear(0 0%, 0.0192 3.13%, 0.0677 6.25%, 0.1347 9.38%, 0.2119 12.5%, 0.2934 15.63%, 0.3749 18.75%, 0.4535 21.88%, 0.5272 25%, 0.5949 28.13%, 0.656 31.25%, 0.7105 34.38%, 0.7583 37.5%, 0.7999 40.63%, 0.8357 43.75%, 0.8663 46.88%, 0.8921 50%, 0.9137 53.13%, 0.9317 56.25%, 0.9465 59.38%, 0.9586 62.5%, 0.9684 65.63%, 0.9763 68.75%, 0.9826 71.88%, 0.9875 75%, 0.9914 78.13%, 0.9943 81.25%, 0.9966 84.38%, 0.9982 87.5%, 0.9994 90.63%, 1.0003 93.75%, 1.0009 96.88%, 1 100%);
+   --th-ease-out: cubic-bezier(0.2,0.8,0.2,1);
+   --th-ease-std: cubic-bezier(0.4,0,0.2,1);
+   --th-ease-acc: cubic-bezier(0.4,0,1,1);
+   --th-ease-lin: linear;
+}
+
+:root {
+   --th-font: "Nunito", ui-rounded, system-ui, sans-serif;
+   --th-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+code, kbd, samp, pre, .num { font-variant-ligatures: none; }
+
+:root {
+   color-scheme: dark;
+   --th-bg: #18191C;
+   --th-bg-2: #1F2024;
+   /* The top bar and rail: one step dimmer than --th-bg, a flat tonal edge
+      (round 16 L7/T1/T2, option A). */
+   --th-chrome: #16171A;
+   --th-card: #26282D;
+   --th-card-2: #2D3035;
+   --th-sunk: #202226;
+   --th-sidebar: var(--th-bg-2);
+   --th-panel: var(--th-bg-2);
+   --th-raised: var(--th-card);
+   --th-raised-2: var(--th-card-2);
+   --th-hover: rgb(255 255 255 / 0.045);
+   --th-active: rgb(255 255 255 / 0.075);
+   --th-line: #34373E;
+   --th-line-strong: #444851;
+   --th-fg: #EEEFF1;
+   --th-fg-2: #A7ACB5;
+   --th-fg-3: #737983;
+   --th-accent: #3D96FF;
+   --th-accent-2: #5AA7FF;
+   --th-accent-fg: #ffffff;
+   --th-accent-soft: rgba(61,150,255,.16);
+   --th-ok: #43C484;
+   --th-warn: #e0a84e;
+   --th-bad: #F0625F;
+   --th-ok-soft: rgb(67 196 132 / 0.12);
+   --th-bad-soft: rgb(240 98 95 / 0.12);
+   --th-warn-soft: rgb(224 168 78 / 0.12);
+   --th-shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+   --th-pop: 0 16px 48px rgba(0,0,0,.5);
+   --th-scrim: rgba(14,15,17,.7);
+   --th-code-bg: var(--th-sunk);
+   --th-radius-tile: 28px;
+   --th-radius-card: 22px;
+   --th-radius-control: 999px;
+   --th-control-height: 34px;
+   --th-control-height-small: 28px;
+   --th-control-padding: 14px;
+   --th-control-padding-small: 11px;
+   --th-segment-padding: 16px;
+   --th-segment-gap: 2px;
+   --th-segment-track-padding: 3px;
+   --th-segment-chosen: var(--th-card-2);
+   /* The 92 px rail plus a 12 px inset from the window's left edge. A
+      phone-width window drops the inset (see the media rule below). */
+   --th-rail-width: 104px;
+   /* The rail circles' distance from the window's left edge. The session
+      header and side panes keep the same distance from the right edge, and
+      the composer and side panes the same distance from the bottom edge. */
+   --th-edge: calc(var(--th-rail-width) - 74px);
+   --th-top-height: 64px;
+   /* The full pages' insets: Home, Sessions, Projects, Tasks, Drafts and
+      Settings. Find's column is 1248 px wide; a narrower window keeps 40 px
+      at each side. The page header shares the close button's 48 px row at
+      the top inset. A scrolling page pads its last item off the bottom. */
+   --th-page-top: 40px;
+   --th-page-bottom: 40px;
+   --th-page-gutter: max(40px, calc((100vw - 1248px) / 2));
+
+   --sh-foreground: #d7dae0;
+   --sh-token-comment: #6b7385;
+   --sh-token-keyword: #ff7b72;
+   --sh-token-constant: #f2a86b;
+   --sh-token-string: #97d18b;
+   --sh-token-string-expression: #97d18b;
+   --sh-token-function: #7cb7ff;
+   --sh-token-parameter: #e6c07b;
+   --sh-token-punctuation: #9aa1ad;
+   --sh-token-link: #72c09c;
+   --sh-token-inserted: #4cc38a;
+   --sh-token-deleted: #f2706a;
+   --sh-token-changed: #e0a84e;
+}
+
+@media (prefers-color-scheme: light) {
+   :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --th-bg: #ECEEF2;
+      --th-bg-2: #E3E6EB;
+      --th-chrome: #E7E9ED;
+      --th-card: #FFFFFF;
+      --th-card-2: #F5F6F8;
+      --th-sunk: #EEF0F3;
+      --th-segment-chosen: var(--th-card);
+      --th-sidebar: var(--th-bg-2);
+      --th-panel: var(--th-bg-2);
+      --th-raised: var(--th-card);
+      --th-raised-2: var(--th-card-2);
+      --th-hover: rgb(0 0 0 / 0.04);
+      --th-active: rgb(0 0 0 / 0.07);
+      --th-line: #DFE2E7;
+      --th-line-strong: #CDD1D8;
+      --th-fg: #1D2026;
+      --th-fg-2: #5A606A;
+      --th-fg-3: #8D939D;
+      --th-accent: #1E7CF2;
+      --th-accent-2: #0F67D8;
+      --th-accent-fg: #ffffff;
+      --th-accent-soft: rgba(30,124,242,.12);
+      --th-ok: #2FA36B;
+      --th-warn: #a86a00;
+      --th-bad: #D64545;
+      --th-ok-soft: rgb(47 163 107 / 0.09);
+      --th-bad-soft: rgb(214 69 69 / 0.08);
+      --th-warn-soft: rgb(168 106 0 / 0.09);
+      --th-shadow: 0 1px 2px rgba(20,30,50,.06), 0 6px 20px rgba(20,30,50,.07);
+      --th-pop: 0 12px 40px rgba(20,30,50,.18);
+      --th-scrim: rgba(225,229,235,.72);
+      --th-code-bg: var(--th-sunk);
+
+      --sh-foreground: #24292f;
+      --sh-token-comment: #6e7781;
+      --sh-token-keyword: #cf222e;
+      --sh-token-constant: #b35900;
+      --sh-token-string: #0a7a3f;
+      --sh-token-string-expression: #0a7a3f;
+      --sh-token-function: #0550ae;
+      --sh-token-parameter: #953800;
+      --sh-token-punctuation: #57606a;
+      --sh-token-link: #347f5d;
+      --sh-token-inserted: #1f8f5a;
+      --sh-token-deleted: #d1453b;
+      --sh-token-changed: #a86a00;
+   }
+}
+
+:root[data-theme="light"] {
+   color-scheme: light;
+   --th-bg: #ECEEF2;
+   --th-bg-2: #E3E6EB;
+   --th-chrome: #E7E9ED;
+   --th-card: #FFFFFF;
+   --th-card-2: #F5F6F8;
+   --th-sunk: #EEF0F3;
+   --th-segment-chosen: var(--th-card);
+   --th-sidebar: var(--th-bg-2);
+   --th-panel: var(--th-bg-2);
+   --th-raised: var(--th-card);
+   --th-raised-2: var(--th-card-2);
+   --th-hover: rgb(0 0 0 / 0.04);
+   --th-active: rgb(0 0 0 / 0.07);
+   --th-line: #DFE2E7;
+   --th-line-strong: #CDD1D8;
+   --th-fg: #1D2026;
+   --th-fg-2: #5A606A;
+   --th-fg-3: #8D939D;
+   --th-accent: #1E7CF2;
+   --th-accent-2: #0F67D8;
+   --th-accent-fg: #ffffff;
+   --th-accent-soft: rgba(30,124,242,.12);
+   --th-ok: #2FA36B;
+   --th-warn: #a86a00;
+   --th-bad: #D64545;
+   --th-ok-soft: rgb(47 163 107 / 0.09);
+   --th-bad-soft: rgb(214 69 69 / 0.08);
+   --th-warn-soft: rgb(168 106 0 / 0.09);
+   --th-shadow: 0 1px 2px rgba(20,30,50,.06), 0 6px 20px rgba(20,30,50,.07);
+   --th-pop: 0 12px 40px rgba(20,30,50,.18);
+   --th-scrim: rgba(225,229,235,.72);
+   --th-code-bg: var(--th-sunk);
+
+   --sh-foreground: #24292f;
+   --sh-token-comment: #6e7781;
+   --sh-token-keyword: #cf222e;
+   --sh-token-constant: #b35900;
+   --sh-token-string: #0a7a3f;
+   --sh-token-string-expression: #0a7a3f;
+   --sh-token-function: #0550ae;
+   --sh-token-parameter: #953800;
+   --sh-token-punctuation: #57606a;
+   --sh-token-link: #347f5d;
+   --sh-token-inserted: #1f8f5a;
+   --sh-token-deleted: #d1453b;
+   --sh-token-changed: #a86a00;
+}
+
+/* th's page stylesheet: readable defaults for plain HTML, and a few classes
+   for the parts pages share. The view host serves it at /th.css
+   (lua/viewserve.lua) for the pages models write; skills/page-style.txt
+   documents it for them. The color tokens and fonts above define the
+   palette in both themes. Everything here is var(--th-*):
+   a color written out would not follow the theme. */
+
+:root {
+   /* Chart series: hues the palette already has in both themes. */
+   --th-chart-1: var(--th-accent);
+   --th-chart-2: var(--sh-token-function);
+   --th-chart-3: var(--sh-token-constant);
+   --th-chart-4: var(--sh-token-keyword);
+   --th-chart-5: var(--th-fg-3);
+   --th-radius: 8px;
+   background: var(--th-bg);
+   color: var(--th-fg);
+   font-family: var(--th-font);
+   font-size: 16px;
+   line-height: 1.6;
+   -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+/* One readable column. .wide is for dashboards and wide tables. */
+body {
+   max-width: 46rem;
+   margin: 0 auto;
+   padding: 2.5rem 1.5rem 4rem;
+   -webkit-font-smoothing: antialiased;
+}
+body.wide {
+   max-width: 72rem;
+}
+body > :first-child {
+   margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+   margin: 2rem 0 0.6rem;
+   font-weight: 650;
+   line-height: 1.25;
+   letter-spacing: -0.01em;
+   text-wrap: balance;
+}
+h1 {
+   margin-top: 0;
+   font-size: 1.85rem;
+   letter-spacing: -0.02em;
+}
+h2 {
+   font-size: 1.35rem;
+}
+h3 {
+   font-size: 1.1rem;
+}
+h4 {
+   font-size: 1rem;
+}
+
+p,
+ul,
+ol,
+dl,
+pre,
+table,
+figure,
+blockquote,
+details,
+fieldset,
+.callout,
+.card,
+.grid,
+.scroll {
+   margin: 0 0 1.1rem;
+}
+ul,
+ol {
+   padding-left: 1.4rem;
+}
+li + li {
+   margin-top: 0.3rem;
+}
+li > ul,
+li > ol {
+   margin: 0.3rem 0 0;
+}
+dt {
+   font-weight: 600;
+}
+dd {
+   margin: 0 0 0.6rem 1.2rem;
+}
+
+a {
+   color: var(--th-accent);
+   text-decoration: underline;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 0.2em;
+   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+a:hover {
+   text-decoration-color: currentColor;
+}
+strong,
+b {
+   font-weight: 650;
+}
+small {
+   font-size: 0.85em;
+}
+small,
+.muted {
+   color: var(--th-fg-2);
+}
+mark {
+   padding: 0 0.15em;
+   border-radius: 3px;
+   background: var(--th-warn-soft);
+   color: inherit;
+}
+hr {
+   margin: 2.5rem 0;
+   border: 0;
+   border-top: 1px solid var(--th-line);
+}
+::selection {
+   background: var(--th-accent-soft);
+}
+:focus-visible {
+   outline: 2px solid var(--th-accent);
+   outline-offset: 2px;
+}
+
+code,
+kbd,
+samp,
+pre {
+   font-family: var(--th-mono);
+   font-size: 0.875em;
+}
+:not(pre) > code,
+kbd {
+   padding: 0.1em 0.35em;
+   border: 1px solid var(--th-line);
+   border-radius: 4px;
+   background: var(--th-code-bg);
+}
+kbd {
+   border-bottom-width: 2px;
+}
+pre {
+   padding: 0.85rem 1rem;
+   overflow-x: auto;
+   border: 1px solid var(--th-line);
+   border-radius: var(--th-radius);
+   background: var(--th-code-bg);
+   line-height: 1.5;
+}
+pre code {
+   font-size: 1em;
+}
+blockquote {
+   margin-left: 0;
+   padding: 0.1rem 0 0.1rem 1rem;
+   border-left: 3px solid var(--th-line-strong);
+   color: var(--th-fg-2);
+}
+
+table {
+   width: 100%;
+   border-collapse: collapse;
+   font-size: 0.9rem;
+   font-variant-numeric: tabular-nums;
+}
+th,
+td {
+   padding: 0.5rem 0.75rem;
+   border-bottom: 1px solid var(--th-line);
+   text-align: left;
+   vertical-align: top;
+}
+th {
+   border-bottom-color: var(--th-line-strong);
+   color: var(--th-fg-2);
+   font-weight: 600;
+}
+tbody tr:hover {
+   background: var(--th-hover);
+}
+caption {
+   caption-side: bottom;
+   padding-top: 0.5rem;
+   color: var(--th-fg-2);
+   font-size: 0.85rem;
+   text-align: left;
+}
+.num {
+   text-align: right;
+   font-variant-numeric: tabular-nums;
+   white-space: nowrap;
+}
+/* A table too wide for the column scrolls inside this, not the page. */
+.scroll {
+   overflow-x: auto;
+}
+.scroll > table {
+   margin: 0;
+}
+
+img,
+video,
+canvas {
+   max-width: 100%;
+   height: auto;
+}
+svg {
+   max-width: 100%;
+}
+figcaption {
+   margin-top: 0.5rem;
+   color: var(--th-fg-2);
+   font-size: 0.85rem;
+}
+
+button,
+input,
+select,
+textarea {
+   color: inherit;
+   font: inherit;
+   font-size: 0.925rem;
+}
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+select,
+textarea {
+   min-height: 2.25rem;
+   padding: 0.4rem 0.65rem;
+   border: 1px solid var(--th-line-strong);
+   border-radius: 6px;
+   background: var(--th-raised);
+}
+textarea {
+   width: 100%;
+   min-height: 6rem;
+   resize: vertical;
+   line-height: 1.5;
+}
+::placeholder {
+   color: var(--th-fg-3);
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+   outline: none;
+   border-color: var(--th-accent);
+   box-shadow: 0 0 0 3px var(--th-accent-soft);
+}
+input,
+progress {
+   accent-color: var(--th-accent);
+}
+label {
+   display: block;
+   margin: 0 0 0.35rem;
+   font-weight: 500;
+}
+/* A checkbox or radio and its text: one row, the whole row clickable. */
+label:has(> input[type="checkbox"], > input[type="radio"]) {
+   display: flex;
+   align-items: center;
+   gap: 0.6rem;
+   margin: 0;
+   padding: 0.3rem 0;
+   font-weight: 400;
+   cursor: pointer;
+}
+fieldset {
+   padding: 0.75rem 1.25rem 1rem;
+   border: 1px solid var(--th-line);
+   border-radius: var(--th-radius);
+}
+legend {
+   padding: 0 0.4rem;
+   font-weight: 600;
+}
+button,
+.button {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.4rem;
+   min-height: 2.25rem;
+   padding: 0.4rem 0.9rem;
+   border: 1px solid var(--th-line-strong);
+   border-radius: 6px;
+   background: var(--th-raised);
+   color: var(--th-fg);
+   font-weight: 500;
+   text-decoration: none;
+   cursor: pointer;
+   transition: background-color 0.15s, filter 0.15s;
+}
+button:hover,
+.button:hover {
+   background: var(--th-raised-2);
+}
+button.primary,
+.button.primary {
+   border-color: var(--th-accent);
+   background: var(--th-accent);
+   color: var(--th-accent-fg);
+}
+button.primary:hover,
+.button.primary:hover {
+   filter: brightness(1.08);
+}
+button:disabled {
+   opacity: 0.5;
+   cursor: not-allowed;
+}
+details {
+   padding: 0.6rem 1rem;
+   border: 1px solid var(--th-line);
+   border-radius: var(--th-radius);
+}
+summary {
+   font-weight: 600;
+   cursor: pointer;
+}
+details[open] > summary {
+   margin-bottom: 0.6rem;
+}
+
+/* The page parts. */
+.card {
+   padding: 1rem 1.25rem;
+   border: 1px solid var(--th-line);
+   border-radius: 10px;
+   background: var(--th-panel);
+}
+.grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+   gap: 1rem;
+}
+.grid > * {
+   margin: 0;
+}
+.card > :first-child,
+.callout > :first-child {
+   margin-top: 0;
+}
+.card > :last-child,
+.callout > :last-child,
+details > :last-child,
+fieldset > :last-child {
+   margin-bottom: 0;
+}
+/* A number with a label above and a note under: small, strong, small. */
+.stat > * {
+   display: block;
+}
+.stat > strong {
+   margin: 0.15rem 0;
+   font-size: 1.75rem;
+   line-height: 1.2;
+   letter-spacing: -0.02em;
+   font-variant-numeric: tabular-nums;
+}
+.toolbar {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 0.5rem;
+   margin: 0 0 1.1rem;
+}
+.toolbar > * {
+   margin: 0;
+}
+
+/* Tones: ok, warn and bad color a callout, a badge, or any text. A tone
+   sets --tone and --tone-soft; the parts read them, falling back to the
+   accent (callout) or grey (badge) when the element has no tone. A tone's
+   text color beats small's, and the parts come after the tones so that at
+   equal specificity their own color wins. */
+.ok {
+   --tone: var(--th-ok);
+   --tone-soft: var(--th-ok-soft);
+}
+.warn {
+   --tone: var(--th-warn);
+   --tone-soft: var(--th-warn-soft);
+}
+.bad {
+   --tone: var(--th-bad);
+   --tone-soft: var(--th-bad-soft);
+}
+.ok,
+.warn,
+.bad {
+   color: var(--tone);
+}
+.callout {
+   padding: 0.75rem 1rem;
+   border-left: 3px solid var(--tone, var(--th-accent));
+   border-radius: 0 6px 6px 0;
+   background: var(--tone-soft, var(--th-accent-soft));
+   color: var(--th-fg);
+}
+.badge {
+   display: inline-block;
+   padding: 0.05rem 0.55rem;
+   border-radius: 999px;
+   background: var(--tone-soft, var(--th-raised-2));
+   color: var(--tone, var(--th-fg-2));
+   font-size: 0.75rem;
+   font-weight: 600;
+   line-height: 1.5;
+   white-space: nowrap;
+   vertical-align: middle;
+}

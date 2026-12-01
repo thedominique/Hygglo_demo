@@ -1,0 +1,9 @@
+.grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { min-width: 0; background: var(--surface-subtle, #f0f0f0); border-radius: 20px; padding: 18px 20px; }
+.card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 17px; line-height: 24px; }
+.num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--ink, #0a0a0a); color: var(--surface, #fff); font-size: 13px; font-weight: 600; }
+.rows { margin: 0; display: grid; gap: 8px; }
+.rows > div { display: grid; gap: 2px; }
+.rows dt { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted, #595959); }
+.rows dd { margin: 0; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }

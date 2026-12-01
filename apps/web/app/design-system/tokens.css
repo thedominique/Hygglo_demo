@@ -1,0 +1,103 @@
+/* Dominique Hygglo Demo — design tokens. Generated from tokens.json. Load before components.css. */
+
+:root, [data-theme="light"] {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --surface-subtle: #f0f0f0;
+  --surface-muted: #e6e6e6;
+  --ink: #0a0a0a;
+  --ink-muted: #595959;
+  --ink-subtle: #6b6b6b;
+  --line: #e8e8e8;
+  --line-strong: #8a8a8a;
+  --action: #0a0a0a;
+  --action-hover: #333333;
+  --on-action: #ffffff;
+  --focus: #0a0a0a;
+  --success: #1a7f37;
+  --success-soft: #e9f6ee;
+  --on-success: #ffffff;
+  --danger: #c4201b;
+  --danger-soft: #fdecec;
+  --on-photo: #ffffff;
+  --photo-scrim: rgba(0, 0, 0, 0.62);
+  --scrim: rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-overlay: 0 12px 40px rgba(0, 0, 0, 0.14);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.12);
+  --shadow-lift-card: 0 4px 8px rgba(0, 0, 0, 0.06), 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --surface: #161616;
+  --surface-subtle: #1f1f1f;
+  --surface-muted: #2a2a2a;
+  --ink: #ffffff;
+  --ink-muted: #a3a3a3;
+  --ink-subtle: #8f8f8f;
+  --line: #2a2a2a;
+  --line-strong: #6e6e6e;
+  --action: #ffffff;
+  --action-hover: #d9d9d9;
+  --on-action: #0a0a0a;
+  --focus: #ffffff;
+  --success: #4cc97a;
+  --success-soft: #0e2416;
+  --on-success: #000000;
+  --danger: #ff6b66;
+  --danger-soft: #2a0f0e;
+  --on-photo: #ffffff;
+  --photo-scrim: rgba(0, 0, 0, 0.62);
+  --scrim: rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-overlay: 0 12px 40px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.7);
+  --shadow-lift-card: 0 4px 8px rgba(0, 0, 0, 0.5), 0 18px 40px rgba(0, 0, 0, 0.8);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-2xl: 36px;
+  --radius-pill: 999px;
+  --control-sm: 36px;
+  --control-md: 48px;
+  --control-lg: 56px;
+  --searchbar-height: 64px;
+  --content-max: 1200px;
+  --touch-min: 44px;
+  --bp-tablet: 640px;
+  --bp-desktop: 1024px;
+  --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Type styles: apply as classes, e.g. <h1 class="h1"> */
+.display { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 500; letter-spacing: -0.035em; }
+.h1 { font-family: var(--font-sans); font-size: 36px; line-height: 42px; font-weight: 500; letter-spacing: -0.03em; }
+.h2 { font-family: var(--font-sans); font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: -0.02em; }
+.h3 { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.amount { font-family: var(--font-sans); font-size: 32px; line-height: 38px; font-weight: 500; letter-spacing: -0.03em; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; }
+.field-label { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 400; }
+.price { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+
+@media (max-width: 639px) {
+  .display { font-size: 40px; line-height: 44px; }
+  .h1 { font-size: 30px; line-height: 36px; }
+}

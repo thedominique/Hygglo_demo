@@ -1,0 +1,18 @@
+.settings { padding: 1.25rem; border: 0; border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); min-width: 0; }
+.heading { display: flex; align-items: center; gap: .65rem; }
+.heading h2 { margin: 0; font-size: 1.05rem; }
+.hint { position: relative; cursor: help; color: var(--ink-muted); border-radius: 50%; }
+.tooltip { display: none; position: absolute; z-index: 2; top: 1.5rem; left: -5rem; width: min(17rem, 65vw); padding: .65rem .8rem; border-radius: 8px; background: var(--ink); color: var(--surface); font-size: .82rem; font-weight: 400; line-height: 1.5; box-shadow: var(--shadow-overlay); }
+.hint:hover .tooltip, .hint:focus .tooltip { display: block; }
+.explanation, .privacy { margin: .5rem 0 .85rem; line-height: 1.5; color: var(--ink-muted); font-size: .88rem; }
+.resolved { margin: .85rem 0 .4rem; line-height: 1.6; }
+.resolved span { color: var(--ink-muted); font-size: .85rem; }
+.form { display: grid; gap: .45rem; margin: 1rem 0; }
+.form label { color: var(--ink); font-weight: 600; font-size: .9rem; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.controls select { max-width: 100%; min-height: 2.5rem; padding: .5rem .75rem; border: 0; border-radius: 8px; color: var(--ink); background: var(--surface-muted); font: inherit; }
+.controls button { white-space: normal; }
+.nudge { padding: .7rem .85rem; background: var(--surface-subtle); border-radius: 8px; color: var(--ink-muted); font-size: .88rem; line-height: 1.5; }
+.error { color: var(--danger); line-height: 1.5; font-size: .9rem; }
+.error button { font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.settings :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }

@@ -1,0 +1,37 @@
+{
+  "name": "@demo/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node publish-briefing.mjs",
+    "dev": "next dev --hostname 127.0.0.1 --port 3000",
+    "prebuild": "node publish-briefing.mjs",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "test:regression:unit": "tsx --test test/user-regressions.test.ts",
+    "qa:regression": "npm run build -w @demo/contracts && npm run build && node qa/user-regressions.cjs",
+    "test:regression": "npm run test:regression:unit && npm run qa:regression",
+    "test:regression:record": "node qa/record-regression.cjs"
+  },
+  "dependencies": {
+    "@demo/contracts": "0.1.0",
+    "@tamagui/config": "3.3.3",
+    "next": "16.4.6",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "tamagui": "3.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,10 @@
+/* Above the sticky header (30) and menus, below the tour (40); <dialog> modals sit in the top layer above both. */
+.region { position: fixed; z-index: 35; pointer-events: none; display: flex; max-width: calc(100vw - 16px); }
+.top { left: 50%; transform: translateX(-50%); justify-content: center; width: max-content; }
+.profile { justify-content: flex-end; width: min(320px, calc(100vw - 16px)); }
+.toast { pointer-events: auto; display: inline-flex; align-items: center; gap: var(--space-2, 8px); max-width: 100%; padding: 10px 10px 10px 16px; border-radius: var(--radius-lg, 16px); background: var(--surface, #fff); color: var(--ink, #222); border: 1px solid var(--line, #dedede); box-shadow: var(--shadow-overlay, 0 8px 24px #0002); font-size: 0.95rem; overflow-wrap: anywhere; animation: toast-in 160ms ease-out; }
+.info { background: #eaf3ff; border-color: #bcd7fb; color: #12355f; font-size: 0.9rem; }
+.close { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.7; }
+.close:hover { opacity: 1; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

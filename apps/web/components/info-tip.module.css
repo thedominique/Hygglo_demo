@@ -1,0 +1,33 @@
+.wrap { position: relative; display: inline-flex; vertical-align: middle; flex: none; }
+
+/* 44px hit area around a 20px monochrome icon; negative margin keeps the line box compact. */
+.button {
+  display: inline-grid; place-items: center; width: var(--touch-min, 44px); height: var(--touch-min, 44px);
+  margin: calc((var(--touch-min, 44px) - 20px) / -2); padding: 0; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: var(--ink-muted); cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease;
+}
+.button:hover, .button[aria-expanded="true"] { color: var(--ink); }
+.button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
+.icon { display: block; width: 20px; height: 20px; }
+
+.tip {
+  /* Reset UA popover styles; JS sets top/left in viewport coordinates. */
+  position: fixed; inset: auto; top: 0; left: 0; margin: 0; z-index: 1000;
+  display: none; box-sizing: border-box; width: max-content; max-width: min(320px, calc(100vw - 2 * var(--space-2, 8px)));
+  padding: var(--space-3, 12px) var(--space-4, 16px); border: 0; border-radius: var(--radius-md, 12px);
+  background: var(--ink) !important; color: var(--surface) !important; box-shadow: var(--shadow-overlay);
+  font-size: 14px; line-height: 1.45; font-weight: 400; text-align: left; letter-spacing: normal; text-transform: none; white-space: normal;
+  overflow-wrap: anywhere; cursor: text; overflow: visible;
+}
+.tip[data-open="true"] { display: block; animation: tipIn 150ms ease-out; }
+.tip:focus { outline: none; }
+/* Page rules such as `.results-summary span { color: muted }` out-rank a lone class and made the text low-contrast; the pair is pinned (ink/surface invert in both themes) and descendants inherit it. */
+.tip * { color: inherit !important; }
+@keyframes tipIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+.tip[data-side="above"] { animation-name: tipInAbove; }
+@keyframes tipInAbove { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tip[data-open="true"] { animation: none; }
+  .button { transition: none; }
+}

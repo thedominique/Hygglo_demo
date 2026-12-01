@@ -1,0 +1,8 @@
+.content { display: grid; gap: var(--space-4); }
+.calendar { display: grid; gap: var(--space-4); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.arrow { width: var(--touch-min); height: var(--touch-min); border-radius: var(--radius-pill); }
+.month { width: 45%; height: 20px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.day { aspect-ratio: 1; min-height: 36px; border-radius: var(--radius-pill); }
+.help { height: 42px; width: 90%; }

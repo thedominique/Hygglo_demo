@@ -1,0 +1,2 @@
+.avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--control-sm); height: var(--control-sm); border-radius: 50%; font-size: 13px; font-weight: 600; letter-spacing: 0; line-height: 1; user-select: none; }
+.lg { width: 48px; height: 48px; font-size: 18px; }

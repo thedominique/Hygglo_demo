@@ -1,0 +1,29 @@
+{
+  "name": "dominique-hygglo-demo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "dev": "npm run build --workspace @demo/contracts && concurrently -k -n api,web \"npm run dev --workspace @demo/api\" \"npm run dev --workspace @demo/web\"",
+    "build": "npm run build --workspace @demo/contracts && npm run build --workspace @demo/api && npm run build --workspace @demo/web",
+    "typecheck": "npm run build --workspace @demo/contracts && npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace @demo/contracts && npm run test --workspaces --if-present",
+    "db:up": "docker-compose up -d --wait postgres",
+    "db:stop": "docker-compose stop postgres",
+    "db:migrate": "npm run db:migrate --workspace @demo/api",
+    "db:seed": "npm run db:seed --workspace @demo/api",
+    "test:integration": "npm run build --workspace @demo/contracts && npm run test:integration --workspace @demo/api",
+    "mobile:start": "npm run build --workspace @demo/contracts && npm run start --workspace @demo/mobile",
+    "mobile:build": "npm run build --workspace @demo/contracts && npm run build --workspace @demo/mobile"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.9"
+    }
+  }
+}

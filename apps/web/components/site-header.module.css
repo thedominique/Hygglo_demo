@@ -1,0 +1,30 @@
+.sticky { --hd-dur: 320ms; --hd-ease: cubic-bezier(.22, .8, .24, 1); position: sticky; top: 0; z-index: 30; padding-top: env(safe-area-inset-top, 0px); background: transparent; pointer-events: none; }
+.header { position: relative; }
+/* Soft full-width scrim behind the floating nav and brand: a darker shade (from --scrim) over a page-colour fade, so it reads as a visible top gradient, not a solid bar. Absolute, so the measured header rect is unchanged. */
+.sticky::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: calc(100% + 40px); pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 36%, transparent) 0%, color-mix(in srgb, var(--scrim) 16%, transparent) 55%, transparent 100%), linear-gradient(to bottom, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 55%, transparent 100%); }
+@supports not (background: color-mix(in srgb, red, blue)) { .sticky::before { background: linear-gradient(to bottom, var(--scrim), transparent); opacity: .4; } }
+.logo, .nav, .menuButton { pointer-events: auto; background: var(--surface); box-shadow: var(--shadow-card); }
+/* Left padding and margin move together, so the D mark keeps its position while the pill compacts. */
+.logo { --logo-pad-x: 22px; --logo-pad-l: 16px; gap: 0; padding: 10px var(--logo-pad-x) 10px var(--logo-pad-l); margin: -10px calc(-1 * var(--logo-pad-x)) -10px calc(-1 * var(--logo-pad-l)); border-radius: var(--radius-pill); transition: padding var(--hd-dur) var(--hd-ease), margin var(--hd-dur) var(--hd-ease); }
+.logo :global(.hd-logo__name) { margin-left: var(--space-4); max-width: 160px; overflow: clip; white-space: nowrap; transform-origin: left center; transition: opacity calc(var(--hd-dur) * .4) ease-out, transform var(--hd-dur) var(--hd-ease), max-width var(--hd-dur) var(--hd-ease), margin-left var(--hd-dur) var(--hd-ease), visibility 0s linear 0s; }
+/* Scrolled: keep only the logo mark; the brand text collapses and fades. */
+.sticky[data-scrolled="true"] .logo { --logo-pad-x: 10px; --logo-pad-l: 10px; padding: 10px; margin: -10px; }
+/* Text is fully transparent before the width has meaningfully shrunk, so no clipped fragment shows mid-transition. */
+.sticky[data-scrolled="true"] .logo :global(.hd-logo__name) { max-width: 0; margin-left: 0; opacity: 0; visibility: hidden; transform: translateX(-8px); transition: opacity calc(var(--hd-dur) * .35) ease-out, transform var(--hd-dur) var(--hd-ease), max-width var(--hd-dur) var(--hd-ease) 60ms, margin-left var(--hd-dur) var(--hd-ease) 60ms, visibility 0s linear calc(var(--hd-dur) * .35); }
+.nav { background: var(--surface); }
+.aiSlot { display: flex; flex: 0 0 48px; align-items: center; justify-content: center; width: 48px; height: 44px; margin-left: auto; pointer-events: auto; border-radius: var(--radius-pill); }
+.links { display: flex; align-items: center; gap: var(--space-1); }
+.menuButton { position: relative; border: 0; background: var(--surface); }
+.menuDot { position: absolute; right: -1px; top: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--danger); border: 0; box-shadow: none; }
+
+.sheet { pointer-events: auto; position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 88dvh; overflow: auto; border: 0; color: var(--ink); padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); animation: sheet-in .24s cubic-bezier(.2, .7, .2, 1); }
+.sheet::backdrop { background: var(--scrim); transition: opacity .18s ease-in; }
+.sheet[data-closing="true"]::backdrop { opacity: 0; }
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheetHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+.sheetTitle { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.sheetNav { display: grid; gap: 2px; margin-bottom: var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.sheetLink { display: flex; align-items: center; min-height: var(--touch-min); padding: 0 var(--space-4); border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 500; }
+.sheetLink:hover, .sheetLink[aria-current="page"] { background: var(--surface-muted); }
+@media (min-width: 1024px) { .sheet { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } .logo, .logo :global(.hd-logo__name), .sticky[data-scrolled="true"] .logo :global(.hd-logo__name) { transition: none; } }

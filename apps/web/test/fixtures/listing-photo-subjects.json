@@ -1,0 +1,712 @@
+[
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0001",
+    "title": "Borrmaskin med slagfunktion",
+    "photo": "drill.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0002",
+    "title": "Högtryckstvätt 150 bar",
+    "photo": "pressure-washer.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0003",
+    "title": "Tvåmannatält för fjällvandring",
+    "photo": "tent.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0004",
+    "title": "Kanot med paddlar",
+    "photo": "canoe.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0005",
+    "title": "Partytält 6x3 meter",
+    "photo": "party-tent.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0006",
+    "title": "Systemkamera med objektiv",
+    "photo": "camera.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0007",
+    "title": "Vinkelslip 125 mm",
+    "photo": "angle-grinder-work.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0008",
+    "title": "Cirkelsåg med sågskena",
+    "photo": "saw.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0009",
+    "title": "Tapetavlägsnare med ångfunktion",
+    "photo": "wallpaper-steamer.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0010",
+    "title": "Betongblandare 140 liter",
+    "photo": "mixer.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0011",
+    "title": "Golvslipmaskin",
+    "photo": "floor-sander.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0012",
+    "title": "Fyrmannatält med förtält",
+    "photo": "tent.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0013",
+    "title": "Sovsäck för vinter, komfort -15",
+    "photo": "sleeping.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0014",
+    "title": "Campingkök med två brännare",
+    "photo": "camping-stove.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0015",
+    "title": "Uppblåsbar kajak för en person",
+    "photo": "kayak.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0016",
+    "title": "Snöskor med stavar",
+    "photo": "snowshoes.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0017",
+    "title": "Actionkamera med 4K och fäste",
+    "photo": "action-camera.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0018",
+    "title": "Fullformatskamera med porträttobjektiv",
+    "photo": "camera.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0019",
+    "title": "Drönare med kamera och två batterier",
+    "photo": "drone.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0020",
+    "title": "Studioblixt med softbox",
+    "photo": "studio-flash.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0021",
+    "title": "Stativ i kolfiber",
+    "photo": "tripod.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0022",
+    "title": "Projektor med duk",
+    "photo": "projector.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0023",
+    "title": "Fällbord och bänkset för fest",
+    "photo": "party-table-benches.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0024",
+    "title": "Bubbelmaskin och ljusslinga för fest",
+    "photo": "bubble-machine.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0025",
+    "title": "Glasuthyrning: 60 vinglas med låda",
+    "photo": "glasses.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0026",
+    "title": "Gasolgrill för större sällskap",
+    "photo": "grill.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0027",
+    "title": "Elcykel med låg ram",
+    "photo": "e-bike-step-through.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0028",
+    "title": "Lastcykel med två barnsäten",
+    "photo": "cargo-bike.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0029",
+    "title": "Mountainbike dämpad fram",
+    "photo": "mountainbike.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0030",
+    "title": "Hybridcykel 28 tum",
+    "photo": "bike.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0031",
+    "title": "Hopfällbar pendlarcykel",
+    "photo": "folding-bike.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0032",
+    "title": "Gräsklippare med uppsamlare",
+    "photo": "mower.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0033",
+    "title": "Häcksax sladdlös",
+    "photo": "hedge.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0034",
+    "title": "Jordfräs för köksland",
+    "photo": "tiller.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0035",
+    "title": "Lövblås och lövsug",
+    "photo": "leaf-blower.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0036",
+    "title": "PA-system med två högtalare",
+    "photo": "speaker.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0037",
+    "title": "Mixerbord med 12 kanaler",
+    "photo": "audio-mixer.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0038",
+    "title": "Trådlös mikrofon, set om två",
+    "photo": "microphone.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0039",
+    "title": "Gitarrförstärkare 50 watt",
+    "photo": "guitar-amp.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0040",
+    "title": "Stand up paddle-bräda med pump",
+    "photo": "paddle.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0041",
+    "title": "Alpina skidor med pjäxor",
+    "photo": "ski.jpg"
+  },
+  {
+    "id": "7b1f3a52-0c1e-4a57-9a6e-1d1c0b2a0042",
+    "title": "Padelracket, set om fyra",
+    "photo": "racket.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000001",
+    "title": "Skruvdragare med två batterier",
+    "photo": "drill.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000002",
+    "title": "Slagborrhammare för betong",
+    "photo": "rotary-hammer.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000003",
+    "title": "Bandslipmaskin",
+    "photo": "belt-sander.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000004",
+    "title": "Excenterslip med dammsugaranslutning",
+    "photo": "sander.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000005",
+    "title": "Stiftpistol och häftpistol",
+    "photo": "nail-gun-3.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000006",
+    "title": "Kapsåg med gering",
+    "photo": "mitre-saw.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000007",
+    "title": "Våtdammsugare 30 liter",
+    "photo": "wet-dry-vac.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000008",
+    "title": "Stegar och byggställning, låg modell",
+    "photo": "scaffold-tower.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000009",
+    "title": "Betongvibrator",
+    "photo": "concrete-vibrator.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000010",
+    "title": "Elhyvel 82 mm",
+    "photo": "planer.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000011",
+    "title": "Laserwaterpass med stativ",
+    "photo": "line-laser.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000012",
+    "title": "Sticksåg med sågblad",
+    "photo": "jigsaw.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000013",
+    "title": "Multiverktyg med tillbehör",
+    "photo": "multi-tool.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000014",
+    "title": "Varmluftspistol och skrapor",
+    "photo": "heat-gun.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000015",
+    "title": "Kakelskärare 800 mm",
+    "photo": "tile-cutter.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000016",
+    "title": "Rotationsslip för putsning",
+    "photo": "drywall-sander.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000017",
+    "title": "Bygglampor med stativ, två st",
+    "photo": "work-lights.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000018",
+    "title": "Verktygslåda 120 delar",
+    "photo": "tool-set.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000019",
+    "title": "Kantklippare med sladd",
+    "photo": "string-trimmer.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000020",
+    "title": "Grästrimmer med batteri",
+    "photo": "string-trimmer.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000021",
+    "title": "Gräsklippare med uppsamling",
+    "photo": "mower.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000022",
+    "title": "Motorsåg 40 cm svärd",
+    "photo": "chainsaw.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000023",
+    "title": "Vedklyv 7 ton",
+    "photo": "log-splitter.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000024",
+    "title": "Flismaskin för grenar",
+    "photo": "wood-chipper.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000025",
+    "title": "Skottkärra och trädgårdsvagn",
+    "photo": "wheelbarrow.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000026",
+    "title": "Trädgårdsvertikalskärare",
+    "photo": "dethatcher.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000027",
+    "title": "Jordborr för stolphål",
+    "photo": "earth-auger.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000028",
+    "title": "Bevattningsset med slangvagn",
+    "photo": "hose-reel.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000029",
+    "title": "Högtrycksspruta för trädgård",
+    "photo": "pressure-washer.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000030",
+    "title": "Snöslunga för uppfart",
+    "photo": "snow-blower.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000031",
+    "title": "Häcksax med lång räckvidd",
+    "photo": "hedge.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000032",
+    "title": "Kompostkvarn",
+    "photo": "garden-shredder.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000033",
+    "title": "Pallkragar med jordsäckar, fyra st",
+    "photo": "raised-bed.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000034",
+    "title": "Löv- och grässamlare med kratta",
+    "photo": "leaf-rake.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000035",
+    "title": "Trädgårdsbord med bänkar",
+    "photo": "picnic-table.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000036",
+    "title": "Trädgårdsskärare och beskärningssax",
+    "photo": "garden.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000037",
+    "title": "Vandringsryggsäck 65 liter",
+    "photo": "hiking-backpack.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000038",
+    "title": "Liggunderlag och sovsäck för vinter",
+    "photo": "sleeping.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000039",
+    "title": "Snöskor för skogsturer",
+    "photo": "snowshoes-h39.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000040",
+    "title": "Tältpaket för fyra personer",
+    "photo": "tent.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000041",
+    "title": "Fiskespö med rullar, set om två",
+    "photo": "fishing-rod.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000042",
+    "title": "Kajak för en person",
+    "photo": "kayak.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000043",
+    "title": "Pulka med dragsele",
+    "photo": "touring-pulk.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000044",
+    "title": "Fältkök med gasol",
+    "photo": "camping-stove-h44.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000045",
+    "title": "Kompass, karta och GPS-klocka",
+    "photo": "compass.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000046",
+    "title": "Hängmatta med stativ",
+    "photo": "hammock-stand.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000047",
+    "title": "Campingstol och bord, set om fyra",
+    "photo": "camping-table.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000048",
+    "title": "Vandringsstavar, par",
+    "photo": "trekking-poles.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000049",
+    "title": "Elcykel med korg",
+    "photo": "ebike-basket.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000050",
+    "title": "Barnvagn och cykelkärra",
+    "photo": "bike-trailer-child.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000051",
+    "title": "Racercykel i aluminium",
+    "photo": "road-bike.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000052",
+    "title": "Barncykel 20 tum",
+    "photo": "kids-bike.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000053",
+    "title": "Cykelhållare för bil, tre cyklar",
+    "photo": "towbar-bike-carrier.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000054",
+    "title": "Fatbike för snö och grus",
+    "photo": "fat-bike.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000055",
+    "title": "Vikcykel med sex växlar",
+    "photo": "folding-bike.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000056",
+    "title": "Mountainbike, helfjädrad",
+    "photo": "mountainbike.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000057",
+    "title": "Cykelverkstadsset",
+    "photo": "bike-tool.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000058",
+    "title": "Tandemcykel",
+    "photo": "tandem.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000059",
+    "title": "Längdskidor med stavar",
+    "photo": "xc-skis.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000060",
+    "title": "Snowboard med pjäxor",
+    "photo": "snowboard.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000061",
+    "title": "Långfärdsskridskor med hjälm",
+    "photo": "nordic-skates.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000062",
+    "title": "Fotbollsmål med nät, två st",
+    "photo": "football-goal.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000063",
+    "title": "Tennisracket, set om fyra",
+    "photo": "tennis-racket.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000064",
+    "title": "Hopfällbart löpband",
+    "photo": "folding-treadmill.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000065",
+    "title": "Yogamattor och block, set om sex",
+    "photo": "yoga-mat.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000066",
+    "title": "Barnskidor med pjäxor",
+    "photo": "kids-skis.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000067",
+    "title": "Boxningsset med säck",
+    "photo": "punching-bag.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000068",
+    "title": "Beachvolleybollnät",
+    "photo": "beach-volleyball-net.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000069",
+    "title": "Grillset med kolgrill",
+    "photo": "kettle-grill.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000070",
+    "title": "Partybord och bänkset, sex st",
+    "photo": "party-table-benches.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000071",
+    "title": "Födelsedagspaket med ballongbåge",
+    "photo": "balloon-arch.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000072",
+    "title": "Fondue- och raclettegrill",
+    "photo": "raclette.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000073",
+    "title": "Gasolgrill med två brännare",
+    "photo": "grill.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000074",
+    "title": "Värmare för uteservering",
+    "photo": "patio-heater.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000075",
+    "title": "Servering för fest, 40 delar",
+    "photo": "plates.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000076",
+    "title": "Chokladfontän och popcornmaskin",
+    "photo": "chocolate-fountain.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000077",
+    "title": "Tipi-tält för barnkalas",
+    "photo": "kids-tipi.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000078",
+    "title": "Dammsugare för mattor och trappor",
+    "photo": "vacuum.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000079",
+    "title": "Ljusslinga och festbelysning, 40 meter",
+    "photo": "string-lights.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000080",
+    "title": "Kylkar för drycker med isblock",
+    "photo": "ice-buckets.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000081",
+    "title": "Spegelreflexkamera med två objektiv",
+    "photo": "camera.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000082",
+    "title": "Instax-kamera med film",
+    "photo": "instax.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000083",
+    "title": "Videostativ med fluidhuvud",
+    "photo": "tripod.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000084",
+    "title": "Blixtset för studiofoto",
+    "photo": "studio-flash-umbrella.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000085",
+    "title": "Gimbal för smartphone",
+    "photo": "gimbal.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000086",
+    "title": "Väderskyddad kamera för vinterfoto",
+    "photo": "rugged-camera.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000087",
+    "title": "Teleobjektiv 70-200 mm",
+    "photo": "telephoto-lens.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000088",
+    "title": "Ljuskit för film och podd",
+    "photo": "led-video-light.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000089",
+    "title": "Bluetoothhögtalare för utomhusfest",
+    "photo": "bluetooth-speaker.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000090",
+    "title": "DJ-kontroller med hörlurar",
+    "photo": "dj-controller.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000091",
+    "title": "Karaokeset med två mikrofoner",
+    "photo": "karaoke-machine.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000092",
+    "title": "Elgitarr med förstärkare",
+    "photo": "electric-guitar-amp.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000093",
+    "title": "Digitalpiano med 88 tangenter",
+    "photo": "digital-piano.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000094",
+    "title": "Trummor, elektroniskt set",
+    "photo": "electronic-drums.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000095",
+    "title": "Subwoofer och två satellithögtalare",
+    "photo": "subwoofer-speakers.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000096",
+    "title": "Projektor och duk för filmkväll",
+    "photo": "projector.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000097",
+    "title": "Scenbelysning med discoljus",
+    "photo": "disco-lights.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000098",
+    "title": "Headset och mikrofon för föreläsning",
+    "photo": "microphone.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000099",
+    "title": "Skivspelare med förstärkare",
+    "photo": "turntable-speakers.jpg"
+  },
+  {
+    "id": "5e0d0000-0c1e-4a57-9a6e-000000000100",
+    "title": "Studiomikrofon för podd, med arm",
+    "photo": "podcast-microphone.jpg"
+  }
+]

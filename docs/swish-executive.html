@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swish — Executive briefing | Dominique Hygglo Demo</title>
+  <link rel="stylesheet" href="/th.css">
+  <style>
+    .meta { color: var(--th-fg-2); font-size: 0.9rem; }
+    .steps li { margin-block: 0.75rem; }
+    .steps strong { display: block; }
+    td, th { vertical-align: top; }
+    .summary { font-size: 1.1rem; }
+    .small { font-size: 0.9rem; }
+    @media print { .toolbar { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">Dominique Hygglo Demo · Executive briefing · 27 November 2026</p>
+    <h1>Swish: money in, money out</h1>
+    <p class="summary">The intended experience is simple: a renter pays for a booking with Swish, and the owner receives a payout when the platform’s release conditions are met. Today’s demo proves the payment and payout connection using Swish’s simulator—not real money.</p>
+
+    <div class="callout ok">
+      <strong>Working now: the Swish test lab.</strong> Incoming payments, outgoing payouts and both error scenarios have been verified through the public website against the official Merchant Swish Simulator. Browser-button tests also confirmed a successful test payment and payout.
+    </div>
+    <p class="toolbar"><a class="button primary" href="https://dominique-hygglo-demo.fly.dev/swish" target="_blank" rel="noopener noreferrer">Open the Swish test lab</a> <a class="button" href="https://dominique-hygglo-demo.fly.dev" target="_blank" rel="noopener noreferrer">Open the web demo</a></p>
+
+    <h2>1. What you can review today</h2>
+    <ol class="steps">
+      <li><strong>Choose the direction.</strong> “Incoming payment” models a customer paying the merchant. “Outgoing payout” models the merchant paying a recipient.</li>
+      <li><strong>Choose an amount and outcome.</strong> Enter an amount and select a successful or failed test. The former 1,000 SEK cap is removed; the app still validates its supported numeric range. The simulator uses fixed fictional test identities; there is no need to enter a real phone number or personal identity number.</li>
+      <li><strong>Create the test transaction.</strong> The website sends the instruction through our backend to Swish’s official simulator. This is a real API exchange, not a locally invented success message.</li>
+      <li><strong>Watch the result.</strong> The screen checks Swish for the outcome. Success becomes “PAID (simulated)” or “PAID OUT (simulated)”. A rejected instruction shows an error. An uncertain result stays “UNKNOWN” until it can be confirmed.</li>
+    </ol>
+    <p class="callout"><strong>No phone approval in this demo.</strong> The Merchant Swish Simulator does not open a Swish mobile app or ask for BankID. A separate, enrolled Swish Sandbox is needed to demonstrate the test-phone approval journey. The current lab is not that environment.</p>
+
+    <h2>2. The proposed live customer journey</h2>
+    <p>This is the target production flow. Bookings, real customer accounts and live-money processing are <strong>not implemented or enabled</strong> in the current demo.</p>
+    <ol class="steps">
+      <li><strong>A renter chooses an item and dates.</strong> The platform calculates the booking total and explains its fees and cancellation terms.</li>
+      <li><strong>The renter chooses Swish.</strong> The backend creates a payment request linked to that booking. The renter follows the applicable Swish app or QR flow and approves the payment using the required authentication, normally BankID.</li>
+      <li><strong>The platform confirms payment.</strong> The backend verifies the final status with Swish before marking the booking paid. Returning from the phone app, closing a window or receiving a notification is not, on its own, proof of payment.</li>
+      <li><strong>The rental takes place.</strong> The platform tracks fulfilment, cancellations and any dispute. Payment collection and payout are separate events.</li>
+      <li><strong>The owner receives a payout.</strong> Once the agreed release conditions are satisfied, the platform requests a separate payout and records the confirmed result. Fees, refunds and reconciliation must be handled explicitly.</li>
+    </ol>
+    <div class="callout warn"><strong>Swish is not an escrow wallet.</strong> It does not automatically hold a renter’s money until a rental ends, split a booking between parties or decide when an owner should be paid. The banking/payment-provider arrangement, ledger and release rules must support that business model before live launch.</div>
+
+    <h2>3. Demo versus production</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Area</th><th scope="col">Current demo</th><th scope="col">Live service</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Money</th><td>Simulated SEK; nothing moves.</td><td>Real transfers under approved merchant and payout arrangements.</td></tr>
+          <tr><th scope="row">People</th><td>Fixed fictional payer and recipient.</td><td>Authenticated customers and verified payout recipients.</td></tr>
+          <tr><th scope="row">Approval</th><td>No Swish app or BankID step.</td><td>The appropriate Swish approval journey.</td></tr>
+          <tr><th scope="row">Booking link</th><td>Standalone lab; tests do not pay for a listing.</td><td>Each payment and payout tied to a booking and accounting records.</td></tr>
+          <tr><th scope="row">Failures</th><td>Select success or error to demonstrate handling.</td><td>Handle genuine declines, interruptions, refunds and reconciliation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Controls already demonstrated</h2>
+    <ul>
+      <li><strong>No duplicate instruction on a retry:</strong> the backend records a unique request before contacting Swish and reuses that record when the same request is submitted again.</li>
+      <li><strong>No assumed success:</strong> a timeout is treated as uncertain, not paid. The backend retrieves the status rather than blindly issuing another transfer.</li>
+      <li><strong>Private server credentials:</strong> certificates, signing keys and service credentials stay on the backend, not in browser code.</li>
+      <li><strong>Verified communication:</strong> the backend and Swish authenticate using certificates; payouts also carry a digital signature.</li>
+      <li><strong>Notifications are not authority:</strong> a callback records that Swish notified us; the backend retrieves the authoritative transaction status.</li>
+      <li><strong>Persistent records:</strong> transaction results survive a server deployment. The demo limits new instructions to ten per minute.</li>
+    </ul>
+    <p class="small muted">The earlier “Resource not found” failure was a deployment mismatch: the screen was live before its new backend routes. Both are now deployed, and all four simulator scenarios have been re-tested through the public URL.</p>
+
+    <h2>5. What remains before real-money launch</h2>
+    <ul>
+      <li>Agree the merchant collection and payout setup with the bank/payment provider, including how a rental marketplace receives, retains and releases funds.</li>
+      <li>Complete onboarding and obtain production certificates and permissions. Production must be a separately configured, reviewed integration—not an accidental switch in this public test lab.</li>
+      <li>Build accounts, bookings, recipient verification, fee calculations, the financial ledger and controlled payout scheduling.</li>
+      <li>Add refunds, cancellation/dispute handling, reconciliation, monitoring and operational recovery procedures.</li>
+      <li>Review applicable payment, accounting, privacy and consumer obligations with the relevant provider and advisers.</li>
+      <li>Test the complete customer approval flow and native apps, then complete controlled acceptance testing before enabling live money.</li>
+    </ul>
+
+    <h2>Executive takeaway</h2>
+    <p><strong>The connection to Swish is demonstrated.</strong> You can review payments, payouts and failures now in the test lab. A live rental-payment business still needs booking logic, financial controls, onboarding and the real customer approval journey. The demo does not claim those are finished.</p>
+    <p class="meta">Independent interview/demo project. Not affiliated with Hygglo or Swish. Status reflects verification on 27 November 2026.</p>
+  </main>
+</body>
+</html>

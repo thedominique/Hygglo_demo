@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace fees & wallets — executive briefing</title>
+<link rel="stylesheet" href="/th.css">
+<style>
+nav { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.5rem 0; }
+section { margin:2.5rem 0; } .flow { display:grid; gap:.75rem; padding:0; list-style:none; }
+.flow li { padding:1rem; border:1px solid var(--th-line); border-radius:var(--th-radius); background:var(--th-panel); }
+.flow li strong { display:block; } .flow li small { display:block; color:var(--th-fg-2); margin-top:.25rem; }
+.split { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:1rem; }
+.money { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:1rem; }
+.money strong { display:block; font-size:1.75rem; margin:.25rem 0; }
+figure { margin:1.5rem 0; } svg { width:100%; height:auto; } figcaption { color:var(--th-fg-2); font-size:.9rem; }
+.sources li { margin:.75rem 0; overflow-wrap:anywhere; } .eyebrow { color:var(--th-fg-2); font-size:.9rem; }
+@media print { nav,.toolbar { display:none; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<p class="eyebrow">Dominique Hygglo Demo · Product, commercial & regulatory research · 27 November 2026</p>
+<h1>Keep the wallet experience. Put the money with a licensed provider.</h1>
+<p class="muted">An executive briefing for a technically informed hiring team. Sweden/EU focus; proposed marketplace architecture, not a judgment about Hygglo’s actual regulatory arrangements.</p>
+<section id="tldr" aria-labelledby="tldr-title" class="callout">
+<h2 id="tldr-title">TL;DR — the wallet in one minute</h2>
+<p><strong>Recommended route:</strong> keep the wallet in our app, but let an appropriately licensed provider hold and move the real money. Swish moves payments; it does not give us permission to operate a wallet.</p>
+<h3>What needs to be done</h3>
+<ul>
+<li><strong>Choose the right provider.</strong> Verify its permission to serve Sweden and written support for reusable renter balances, owner payouts and our Swish setup—not just ordinary merchant payments. <a href="#options">Provider options →</a></li>
+<li><strong>Protect customer funds.</strong> Keep them separate from operating cash under the provider’s safeguarding arrangement. Agree who performs identity checks, anti-money-laundering checks and complaints handling.</li>
+<li><strong>Offer a real refund choice.</strong> On rejection, restore existing balance and refund new money by default. Retaining it as reusable credit should be optional, with applicable withdrawal/redemption rights—not forced store credit.</li>
+<li><strong>Approve the rules before launch.</strong> Swedish payments counsel and the provider must review our role, customer terms, refund policy and payout timing. Using a provider alone is not legal sign-off. <a href="#decisions">Launch checklist →</a></li>
+</ul>
+<h3>How it should work</h3>
+<p><strong>Pay → provider holds funds pending the request → owner decides.</strong> Rejection triggers refund/release; acceptance allocates owner earnings and our fee, with withdrawal only at the agreed release milestone. Our ledger tracks pending and available money and reconciles with the provider.</p>
+<p><strong>Example:</strong> the renter chooses 100 SEK balance + 50 SEK Swish for a 150 SEK rental. With our 20% owner fee, 30 SEK is the platform fee and 120 SEK is owner earnings.</p>
+<p class="muted"><strong>Today:</strong> fictional balances only; no real money. <strong>Before production:</strong> provider approval and legal review. This summary is research, not legal advice. The detailed reasoning and sources follow below.</p>
+</section>
+<nav aria-label="Briefing sections"><a href="#tldr">TL;DR</a><a href="#fees">Hygglo fees</a><a href="#design">Recommended architecture</a><a href="#legal">Regulatory perimeter</a><a href="#options">Options</a><a href="#demo">Demo differences</a><a href="#decisions">Launch decisions</a><a href="#sources">Sources</a></nav>
+<section id="fees">
+<h2>1. What Hygglo actually charges in Sweden</h2>
+<p>Hygglo’s Swedish terms, effective <strong>17 March 2026</strong>, distinguish two fees. <a href="#s1">[1]</a></p>
+<table><thead><tr><th>Fee</th><th>Verified published rule</th><th>Implication for this demo</th></tr></thead><tbody>
+<tr><td>Owner service fee</td><td><strong>20% of the agreed rental amount</strong>, deducted from the owner’s earnings.</td><td>New-booking pricing uses 20%; it is not added to the renter’s total.</td></tr>
+<tr><td>Renter booking fee</td><td>Added on top of rent; can differ by category and is shown when booking. No universal rate verified.</td><td><strong>Waived: 0 SEK</strong> in this demo. This is a deliberate simplification, not Hygglo’s actual renter rate.</td></tr>
+<tr><td>Payout timing</td><td>Terms §6.2 describe holding the rental amount during the rental period, then transferring it net of the owner fee.</td><td>New demo requests keep owner earnings pending after approval. “Complete demo rental” releases the net amount; a separate test withdrawal follows. Older records retain their original rules.</td></tr>
+</tbody></table>
+<blockquote lang="sv">“Serviceavgiften uppgår till 20% av mellan Användarna överenskommet hyresbelopp. Bokningsavgiften läggs ovanpå hyresbeloppet och betalas av hyrestagaren.” <cite>Hygglo terms §7.1</cite></blockquote>
+<h3>Example: 150 SEK rental</h3>
+<div class="money"><div class="card"><small>Rental subtotal</small><strong>150 SEK</strong><small>Renter fee waived in demo</small></div><div class="card"><small>Owner fee · 20%</small><strong>30 SEK</strong><small>Deducted, not added</small></div><div class="card"><small>Owner net earnings</small><strong>120 SEK</strong><small>Before any tax obligations</small></div></div>
+<p>With 100 SEK of chosen wallet credit, the renter still funds the same 150 SEK total: <strong>100 SEK balance + 50 SEK Swish</strong>. The funding method does not change the commission. For new requests, rejection restores the 100 SEK wallet contribution and records a <strong>simulated 50 SEK original-source refund</strong> by default. Only an explicit checkout choice keeps the full 150 SEK as demo wallet credit. No commission is retained for the rejected request.</p>
+<p class="muted">VAT inclusivity, minimum renter fee and exact category rates were not established from the public terms. Do not infer them or describe the illustrative amounts as a tax calculation. Insurance and deductibles can be category-specific; this demo provides no insurance.</p>
+</section>
+<section id="design">
+<h2>2. A production wallet has two layers</h2>
+<figure>
+<svg viewBox="0 0 640 290" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Marketplace experience separated from regulated custody</title><desc id="arch-desc">The renter uses the marketplace. It sends booking and payment instructions to a licensed provider. Swish or a bank moves money to the provider, which manages safeguarded balances and pays verified owners. The marketplace reconciles its display with provider records.</desc>
+<g style="fill:var(--th-panel);stroke:var(--th-line-strong);stroke-width:1.5"><rect x="8" y="12" width="624" height="82" rx="12"/><rect x="8" y="139" width="624" height="92" rx="12"/></g>
+<g style="fill:var(--th-fg);font:17px var(--th-font)"><text x="26" y="42">Marketplace: catalogue, booking, fees and wallet UI</text><text x="26" y="174">Licensed PSP: custody, user balances, transfers and refunds</text></g>
+<g style="fill:var(--th-fg-2);font:14px var(--th-font)"><text x="26" y="68">Own ledger is reconciled against the provider; no customer cash in operations.</text><text x="26" y="201">KYC / AML · safeguarding · permitted payouts · regulated user contracts</text><text x="28" y="121">Booking instructions ↓</text><text x="355" y="121">↑ Verified status &amp; reconciliation</text><text x="26" y="268">Swish / bank collection → provider → verified owner payout</text></g>
+</svg>
+<figcaption>Functional separation, not a claim that every PSP supports reusable renter wallets or Swish withdrawals.</figcaption>
+</figure>
+<ol class="flow">
+<li><strong>1. Fund the request</strong><small>The provider receives a Swish payment through an approved arrangement. The renter optionally applies an existing provider-held balance. A payment rail is not the custodian’s licence.</small></li>
+<li><strong>2. Keep funds pending</strong><small>Separate money allocated to a request from money available to spend or withdraw. The app must not label a pending or unknown payment “paid”.</small></li>
+<li><strong>3. Resolve the owner’s decision</strong><small>On rejection or expiry, release existing balance and refund newly paid money by default. Keeping refundable funds in a wallet should be a genuine customer choice under valid terms.</small></li>
+<li><strong>4. Release earnings under agreed conditions</strong><small>On acceptance, record the owner entitlement and platform fee separately. Make earnings withdrawable only at the agreed milestone, accounting for non-delivery, cancellation and disputes.</small></li>
+<li><strong>5. Pay a verified recipient</strong><small>The PSP executes the supported payout and confirms its result. Swish payout support and bank approval must be checked; bank payout may be the available option.</small></li>
+</ol>
+<p><strong>Do not casually call this “escrow”.</strong> Holding money for a while does not establish a legally constituted escrow arrangement. Identify who holds it, who has a claim, the release rules and insolvency treatment.</p>
+</section>
+<section id="legal">
+<h2>3. Why reusable balances need regulatory analysis</h2>
+<p>Swedish law defines e-money around electronically stored monetary value representing a claim on its issuer, issued for funds and accepted as payment by someone other than the issuer. A balance funded by rejected rentals and spent with independent owners is a close fit to investigate. Depending on the arrangement, payment-services or payment-account regulation may instead be relevant. <a href="#s2">[2]</a> <a href="#s3">[3]</a></p>
+<div class="split"><div class="card"><h3>Customer money</h3><p>Swish proceeds, unused rental payments and owner earnings. A cash-backed claim is not made unregulated by naming it “credits”.</p></div><div class="card"><h3>Promotional credit</h3><p>A genuine platform-funded discount, not substituted for refundable money, may be different. Keep its ledger and terms separate; use across independent suppliers still needs analysis.</p></div></div>
+<h3>The Swedish small-provider shortcut is gone</h3>
+<p>FI states that the ordinary exemptions for small e-money issuers and payment-service providers were removed, with only account-information registration remaining in that category. The relevant 2025 legislative change took effect on <strong>1 July 2025</strong>; transitional rules for existing registrants do not create a route for a new startup. Do not rely on generic €3 million/month or €5 million small-provider thresholds for this Swedish launch. <a href="#s4">[4]</a></p>
+<h3>Exclusions are narrow, not product labels</h3>
+<ul><li><strong>Limited network:</strong> “only on our website” does not prove a limited supplier network or very limited range. The €1 million preceding-12-month threshold concerns notification for an otherwise qualifying exclusion, not permission for any wallet below that amount. <a href="#s5">[5]</a></li><li><strong>Commercial agent:</strong> PSD2’s exclusion concerns acting for only the payer or only the payee; an ordinary two-sided marketplace cannot safely assume it applies. <a href="#s6">[6]</a></li><li><strong>Technical provider:</strong> never possessing customer funds is important, but the platform’s actual powers and role must still be agreed with the PSP and counsel. <a href="#s3">[3]</a></li></ul>
+<h3>Refundability matters</h3>
+<p>Swedish e-money law requires redemption at nominal value on the holder’s request, subject to its statutory rules. A permanent “spend it here, never withdraw” customer-money balance is not a safe default. <a href="#s2">[2, chapter 4 §3]</a></p>
+<p>Where statutory distance-contract withdrawal rights apply, refunds normally use the original payment method unless the consumer expressly agrees otherwise. This does <strong>not</strong> mean every peer-to-peer rental has a 14-day cancellation right: the private rental, paid platform service and payment/wallet contracts are distinct. Owner rejection is also different from exercising a statutory withdrawal right. <a href="#s7">[7]</a> <a href="#s8">[8]</a></p>
+</section>
+<section id="options">
+<h2>4. Three practical routes</h2>
+<table><thead><tr><th>Route</th><th>Best use</th><th>What remains</th></tr></thead><tbody>
+<tr><td><strong>Licensed PSP wallet</strong><br>Recommended fit</td><td>Reusable renter balance, owner earnings, split payments and withdrawals.</td><td>Confirm Swedish permissions, renter wallets as well as seller accounts, Swish support, safeguarding, KYC and the platform’s legal role.</td></tr>
+<tr><td><strong>No persistent wallet</strong><br>Simpler launch</td><td>PSP-managed booking payments, automatic refunds after rejection and milestone-based owner payouts.</td><td>Still use the correct marketplace payment structure. Do not assume Swish supports card-style authorization/capture.</td></tr>
+<tr><td><strong>Own regulated entity</strong><br>Highest burden</td><td>When payment services are a strategic business, not just a UI feature.</td><td>Appropriate authorization, capital, governance, safeguarding, AML, reporting and supervision. An EMI’s €350,000 statutory starting capital is not the complete operating budget.</td></tr>
+</tbody></table>
+<p><strong>Provider examples to investigate, not endorsements:</strong> Mangopay publicly describes an EEA e-money/payment-services framework. Adyen documents marketplace balance accounts, bank payouts and Swish acceptance. Neither source by itself verifies this exact reusable-renter-wallet plus Swish-out product. Obtain written confirmation and check regulator registers. <a href="#s9">[9]</a> <a href="#s10">[10]</a></p>
+</section>
+<section id="demo">
+<h2>5. What this demo proves—and what it does not</h2>
+<table><thead><tr><th>Demo behavior</th><th>Production distinction</th></tr></thead><tbody>
+<tr><td>Official Swish Merchant Swish Simulator; fictional identities and balances.</td><td>No live bank transfer, BankID phone approval, real stored value or production payment authorization is established.</td></tr>
+<tr><td>New requests default to restoring their funding sources on rejection/expiry: wallet contribution restored, original-source Swish refund simulated. Keeping the Swish portion as wallet credit is an explicit checkout choice.</td><td>The original-source refund is a fictional record, not a completed bank refund or an MSS refund API call. A production provider must execute real refunds and support applicable redemption rights under reviewed terms.</td></tr>
+<tr><td>Owner approval confirms the rental but leaves earnings pending. “Complete demo rental” makes the net amount available once; an MSS withdrawal remains separate.</td><td>The completion button is an accelerated test milestone, not evidence of handover or rental completion. Real release timing must cover completion, disputes and refund liabilities. Older bookings retain their recorded rules.</td></tr>
+<tr><td>20% owner commission for newly priced bookings; renter fee waived.</td><td>Do not retroactively charge older bookings. Confirm actual renter pricing, taxes and invoices before launch.</td></tr>
+<tr><td>Checkout capped at 1,000 SEK per request.</td><td><strong>Intentional demo configuration—not a verified Swish API maximum or a product error.</strong></td></tr>
+<tr><td>PostgreSQL records booking state and an idempotent balance ledger.</td><td>A correct ledger is essential engineering, but is not a financial-services licence or proof of safeguarding.</td></tr>
+</tbody></table>
+<p>Implementation status can change while this document is open. The fee model above is the requested design; the deployed checkout and account screen are the source of truth for which release is currently available.</p>
+</section>
+<section id="decisions">
+<h2>6. Decisions before accepting real money</h2>
+<ol><li><strong>Name the regulated provider and product.</strong> Confirm issuer/custodian, authorization, Swedish market access and support for private owners and reusable renter balances.</li><li><strong>Agree the money’s legal ownership at every step.</strong> Pending request, accepted rental, commission, refund, available earnings and withdrawn funds.</li><li><strong>Choose refund and release policies.</strong> Original-source refund, optional redeemable balance, expiry, mixed-funding refunds and liability after owner payout.</li><li><strong>Approve Swish collection and payout arrangements.</strong> A normal merchant agreement is not automatically suitable for holding third-party marketplace money.</li><li><strong>Allocate compliance.</strong> KYC/beneficial-owner checks, sanctions, AML monitoring, SCA, privacy, complaints, record retention and incident management. Swish/BankID authentication does not automatically cover every later wallet action.</li><li><strong>Reconcile and disclose.</strong> Reconcile liabilities against provider funds, explain pending versus available balances, and separate customer principal from revenue. Safeguarding is not the same as deposit insurance.</li><li><strong>Review tax and fees.</strong> Rental, platform service and payment service can have different treatment. Fee netting alone does not determine VAT.</li></ol>
+<div class="callout warn"><strong>PSD3 / PSR:</strong> the European Parliament’s procedure records checked on 27 November 2026 said “Awaiting Parliament 2nd reading”. Do not treat proposed reform as already applicable law. Recheck final adoption and application dates before launch. <a href="#s11">[11]</a></div>
+</section>
+<section id="sources">
+<h2>Sources & evidence boundaries</h2><p class="muted">Official sources checked on 27 November 2026. Legal classification depends on the final facts and contracts; provider product pages are not independent regulatory-register verification.</p>
+<ol class="sources">
+<li id="s1"><a href="https://www.hygglo.se/tos">Hygglo Swedish terms</a>, effective 17 March 2026: §§6.2–6.4, 7.1, 8.1–8.2. Verified owner commission; variable renter fee; funds and cancellation language.</li>
+<li id="s2"><a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2011755-om-elektroniska-pengar_sfs-2011-755/">Swedish Electronic Money Act (2011:755)</a>: chapter 1 §2 definition; chapter 3 capital/safeguarding; chapter 4 redemption. <a href="https://www.fi.se/sv/betalningar/sok-tillstand/elektroniska-pengar/">FI: e-money authorization</a>.</li>
+<li id="s3"><a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2010751-om-betaltjanster_sfs-2010-751/">Swedish Payment Services Act (2010:751)</a>: exclusions, safeguarding and strong authentication. <a href="https://www.fi.se/sv/betalningar/sok-tillstand/betaltjanster/">FI: payment-services authorization</a>.</li>
+<li id="s4"><a href="https://www.fi.se/sv/publicerat/nyheter/andringar-i-foreskrifter-och-allmanna-rad-om-betaltjanster-elektroniska-pengar-och-valutavaxling/">FI, 14 May 2025: removal of registration exemptions</a>; see also the statutes’ 2025 transitional provisions.</li>
+<li id="s5"><a href="https://www.fi.se/sv/betalningar/sok-tillstand/betaltjanster/betalningsinstrument-i-ett-begransat-natverk/">FI: limited-network payment instruments</a>, qualification and notification.</li>
+<li id="s6"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32015L2366">PSD2, Directive (EU) 2015/2366</a>: Article 3(b), recital 11, commercial agents and platforms.</li>
+<li id="s7"><a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-200559-om-distansavtal-och-avtal-utanfor_sfs-2005-59/">Swedish Distance Contracts Act (2005:59)</a>, chapter 2 §14, repayment method where applicable.</li>
+<li id="s8"><a href="https://www.konsumentverket.se/konsumentratt-process/angerratt/">Konsumentverket: withdrawal rights</a>; <a href="https://www.konsumentverket.se/fragor-och-svar/3041511/vad-galler-nar-jag-hyr-ut-prylar-till-en-annan-privatperson/">private-to-private item rental guidance</a>.</li>
+<li id="s9"><a href="https://mangopay.com/terms-and-conditions">Mangopay payment-service terms</a>. Product/provider statements only; exact Swish-in/out coverage not verified.</li>
+<li id="s10"><a href="https://docs.adyen.com/platforms/quickstart-guide/payouts/">Adyen for Platforms: payouts</a>; <a href="https://docs.adyen.com/payment-methods/swish">Swish acceptance documentation</a>. These do not prove universal reusable consumer-wallet support.</li>
+<li id="s11"><a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023%2F0209%28COD%29">European Parliament: PSD3 procedure</a>; <a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023%2F0210%28COD%29">PSR procedure</a>. Status checked, not a claim of final adoption.</li>
+<li><a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2017630-om-atgarder-mot-penningtvatt-och_sfs-2017-630/">Swedish AML Act (2017:630)</a>, customer due diligence and related obligations.</li>
+</ol>
+</section>
+<footer><p class="muted">Independent interview project. Not affiliated with Hygglo. No real money moves in this demo.</p><p><a href="https://dominique-hygglo-demo.fly.dev/">Open the demo</a> · <a href="https://dominique-hygglo-demo.fly.dev/about">Technical executive briefing & test guide</a></p></footer>
+</body></html>
